@@ -97,6 +97,13 @@ class BookingController extends ChangeNotifier {
         createdAt: o.createdAt,
       );
 
+  /// Persist the customer's rating + tip and mark the order completed.
+  Future<void> rateAndComplete(int rating, {int tip = 0}) async {
+    if (AppConfig.isConfigured && order != null) {
+      await _svc.rateAndComplete(order!.id, rating, tip: tip);
+    }
+  }
+
   void reset() {
     _sim?.cancel();
     pickup = dropoff = null;

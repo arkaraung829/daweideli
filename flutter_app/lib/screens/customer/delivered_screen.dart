@@ -50,9 +50,11 @@ class _DeliveredScreenState extends State<DeliveredScreen> {
               ),
               const Spacer(),
               FilledButton(
-                onPressed: () {
-                  context.read<BookingController>().reset();
-                  context.go('/customer');
+                onPressed: () async {
+                  final b = context.read<BookingController>();
+                  await b.rateAndComplete(_rating);
+                  b.reset();
+                  if (context.mounted) context.go('/customer');
                 },
                 child: const Text('ပြီးပါပြီ · Done'),
               ),
