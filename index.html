@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>DaweiDeli — Business Proposal</title>
+<meta name="description" content="DaweiDeli — on-demand A→B courier & delivery app for Dawei, Myanmar. Business proposal, features, roadmap and full UI screens." />
+<style>
+  :root{--primary:#1976D2;--primary-dark:#0D47A1;--accent:#2979FF;--ok:#2E9E5B;--bg:#F3F7FC;--surface:#fff;--text:#13233A;--muted:#5a6b82;--line:#E2E8F0;}
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{font-family:'Inter','Noto Sans Myanmar','Segoe UI',system-ui,sans-serif;color:var(--text);background:var(--bg);line-height:1.6;}
+  a{color:var(--primary);}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 20px;}
+  header{position:sticky;top:0;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:50;}
+  nav{display:flex;align-items:center;gap:18px;height:60px;max-width:1040px;margin:0 auto;padding:0 20px;font-size:14px;flex-wrap:wrap;}
+  nav .brand{font-weight:800;color:var(--primary);font-size:18px;margin-right:auto;}
+  nav a{color:var(--muted);text-decoration:none;}
+  nav a:hover{color:var(--primary);}
+  nav .cta{background:var(--primary);color:#fff;padding:8px 14px;border-radius:8px;font-weight:700;}
+  .hero{background:linear-gradient(135deg,var(--primary-dark),var(--primary));color:#fff;padding:70px 0 60px;}
+  .hero h1{font-size:44px;line-height:1.1;margin-bottom:14px;}
+  .hero .mm{opacity:.9;font-size:20px;margin-bottom:10px;}
+  .hero p{font-size:18px;opacity:.95;max-width:620px;margin-bottom:26px;}
+  .hero .btns a{display:inline-block;margin:0 10px 10px 0;padding:13px 22px;border-radius:10px;font-weight:700;text-decoration:none;}
+  .hero .btns .p{background:#fff;color:var(--primary);}
+  .hero .btns .g{background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.5);}
+  section{padding:54px 0;border-bottom:1px solid var(--line);}
+  section h2{font-size:30px;margin-bottom:8px;color:var(--primary-dark);}
+  section .lead{color:var(--muted);font-size:17px;margin-bottom:26px;max-width:720px;}
+  h3{font-size:19px;margin:22px 0 8px;}
+  .grid{display:grid;gap:18px;}
+  .g2{grid-template-columns:1fr 1fr;} .g3{grid-template-columns:1fr 1fr 1fr;} .g4{grid-template-columns:repeat(4,1fr);}
+  @media(max-width:820px){.g2,.g3,.g4{grid-template-columns:1fr;} .hero h1{font-size:34px;}}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px;}
+  .card .ic{font-size:26px;}
+  .card h4{font-size:17px;margin:8px 0 6px;}
+  .card p{color:var(--muted);font-size:14px;}
+  .kpi{text-align:center;padding:22px;}
+  .kpi .v{font-size:34px;font-weight:800;color:var(--primary);}
+  .kpi .l{color:var(--muted);font-size:14px;}
+  ul.clean{list-style:none;} ul.clean li{padding:7px 0 7px 26px;position:relative;color:var(--text);}
+  ul.clean li::before{content:"✓";position:absolute;left:0;color:var(--ok);font-weight:800;}
+  .pill{display:inline-block;background:#e1ecfd;color:var(--primary);border-radius:20px;padding:3px 11px;font-size:12px;font-weight:700;margin:0 4px 6px 0;}
+  table{width:100%;border-collapse:collapse;background:#fff;border-radius:10px;overflow:hidden;border:1px solid var(--line);font-size:14px;}
+  th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line);}
+  th{background:#eef3fb;color:var(--muted);}
+  .timeline{border-left:3px solid var(--line);padding-left:20px;}
+  .timeline .step{margin-bottom:18px;position:relative;}
+  .timeline .step::before{content:"";position:absolute;left:-26px;top:5px;width:12px;height:12px;border-radius:50%;background:var(--primary);}
+  .timeline .step.v2::before{background:var(--accent);} .timeline .step.v3::before{background:#9aa7b8;}
+  .muted{color:var(--muted);} .center{text-align:center;}
+  footer{background:var(--primary-dark);color:#cfe0f5;padding:40px 0;text-align:center;font-size:14px;}
+  footer a{color:#fff;}
+  .note{background:#fffbe6;border:1px solid #ffe08a;border-radius:10px;padding:12px 14px;font-size:14px;color:#6b5600;margin-top:14px;}
+</style>
+</head>
+<body>
+
+<header><nav>
+  <span class="brand">📦 DaweiDeli</span>
+  <a href="#problem">Problem</a>
+  <a href="#solution">Solution</a>
+  <a href="#features">Features</a>
+  <a href="#model">Model</a>
+  <a href="#roadmap">Expansion</a>
+  <a href="#market">Market</a>
+  <a href="design/mockups.html" class="cta">View 55 Screens →</a>
+</nav></header>
+
+<div class="hero"><div class="wrap">
+  <div class="mm">ဒဝယ် ပို့ဆောင်ရေး</div>
+  <h1>On-demand delivery for Dawei.<br>From point A to point B.</h1>
+  <p>DaweiDeli connects anyone who needs something delivered with nearby motorbike riders — pick a pickup and drop-off, see the price, and track it to the door. Like Uber, but for your parcels, food and documents.</p>
+  <div class="btns">
+    <a class="p" href="design/mockups.html">📱 Explore the app (55 screens)</a>
+    <a class="g" href="#features">See features</a>
+  </div>
+</div></div>
+
+<!-- SUMMARY KPIs -->
+<section><div class="wrap">
+  <div class="grid g4">
+    <div class="card kpi"><div class="v">1st</div><div class="l">Dedicated delivery app for Dawei</div></div>
+    <div class="card kpi"><div class="v">A→B</div><div class="l">Simple courier model, no menus</div></div>
+    <div class="card kpi"><div class="v">Cash</div><div class="l">Pay the rider — no app wallet needed</div></div>
+    <div class="card kpi"><div class="v">55</div><div class="l">Screens fully designed</div></div>
+  </div>
+</div></section>
+
+<!-- PROBLEM -->
+<section id="problem"><div class="wrap">
+  <h2>The problem</h2>
+  <p class="lead">In Dawei, getting something moved across town is slow and informal — you call a friend, message a Facebook group, or flag a trishaw. There's no reliable, on-demand way to send a parcel, food or documents from one place to another.</p>
+  <div class="grid g3">
+    <div class="card"><div class="ic">🕐</div><h4>Slow & ad-hoc</h4><p>No instant way to find someone to deliver right now; it's all word-of-mouth.</p></div>
+    <div class="card"><div class="ic">❓</div><h4>No price or tracking</h4><p>You don't know the cost upfront or where your item is.</p></div>
+    <div class="card"><div class="ic">🏍</div><h4>Idle riders</h4><p>Many motorbike owners could earn from deliveries but have no platform to find jobs.</p></div>
+  </div>
+</div></section>
+
+<!-- SOLUTION -->
+<section id="solution"><div class="wrap">
+  <h2>The solution</h2>
+  <p class="lead">A simple app: drop two pins — pickup (A) and drop-off (B) — see a clear price, and a nearby rider delivers it. No menus, no catalogs; the item is just "whatever is at A."</p>
+  <div class="grid g4">
+    <div class="card"><div class="ic">📍</div><h4>1. Set A → B</h4><p>Pin pickup & drop-off with a landmark and phone number.</p></div>
+    <div class="card"><div class="ic">💵</div><h4>2. See the price</h4><p>Flat, distance-based fee shown before you confirm. Pay cash.</p></div>
+    <div class="card"><div class="ic">🏍</div><h4>3. Rider accepts</h4><p>The nearest online rider gets the job and heads to pickup.</p></div>
+    <div class="card"><div class="ic">✅</div><h4>4. Track & done</h4><p>Follow on the map, call the rider, confirm delivery, rate.</p></div>
+  </div>
+  <div class="note">💡 <b>Why no menus?</b> Skipping restaurant catalogs removes ~90% of the setup work that Foodpanda/Grab need. DaweiDeli launches as a pure courier — far faster and cheaper to run.</div>
+</div></section>
+
+<!-- FEATURES -->
+<section id="features"><div class="wrap">
+  <h2>Features</h2>
+  <p class="lead">Three connected apps, fully designed across 55 screens including every error and edge state.</p>
+  <div class="grid g3">
+    <div class="card">
+      <div class="ic">📱</div><h4>Customer app <span class="pill">14 screens</span></h4>
+      <ul class="clean">
+        <li>Google sign-in</li><li>Pin A & B + landmark + phone</li><li>Flat price shown upfront</li>
+        <li>Find & track rider live</li><li>Call rider · rate · tip</li><li>Order history & receipts</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="ic">🏍</div><h4>Rider app <span class="pill">10 screens</span></h4>
+      <ul class="clean">
+        <li>KYC: NRC + selfie + plate</li><li>Go online / offline</li><li>Accept jobs (15s)</li>
+        <li>Photo proof at pickup & drop-off</li><li>Collect cash fee</li><li>Earnings & commission view</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="ic">🖥</div><h4>Admin dashboard <span class="pill">14 screens</span></h4>
+      <ul class="clean">
+        <li>Live dispatch map</li><li>Orders, drivers, customers</li><li>KYC approvals</li>
+        <li>Disputes & support</li><li>Pricing & commission (adjustable)</li><li>Reports, promos, staff roles</li>
+      </ul>
+    </div>
+  </div>
+  <p class="center" style="margin-top:24px;"><a href="design/mockups.html" style="font-weight:700;font-size:16px;">→ Browse all 55 screens (customer · rider · admin · edge cases)</a></p>
+</div></section>
+
+<!-- BUSINESS MODEL -->
+<section id="model"><div class="wrap">
+  <h2>Business model</h2>
+  <p class="lead">DaweiDeli charges a <b>delivery fee only</b> — it never handles the item's purchase price. Revenue is a commission on each delivery.</p>
+  <div class="grid g2">
+    <div class="card">
+      <h4>💰 How money flows</h4>
+      <ul class="clean">
+        <li>Customer pays a flat delivery fee, in cash to the rider</li>
+        <li>Platform takes a commission % of each fee</li>
+        <li>No cash-on-delivery for goods — low risk, no cash fronting</li>
+        <li>Commission settled by riders periodically</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>⚙️ Fully tunable from Admin</h4>
+      <ul class="clean">
+        <li>Base fare, per-km rate, min/max fee</li>
+        <li>Commission % (starts at 0% to attract riders)</li>
+        <li>Service area (Dawei city)</li>
+        <li>No code change needed to adjust pricing</li>
+      </ul>
+    </div>
+  </div>
+  <div class="note">📊 <b>Pricing is set in the field.</b> Launch numbers are placeholders; the real fee is validated with live test deliveries — set low enough for customers, high enough for riders.</div>
+</div></section>
+
+<!-- ROADMAP / EXPANSION -->
+<section id="roadmap"><div class="wrap">
+  <h2>Potential expansion</h2>
+  <p class="lead">Launch lean, then grow along proven paths. Each step reuses the same core engine.</p>
+  <div class="timeline">
+    <div class="step"><h3>v1 — Pilot (now)</h3><p class="muted">Dawei city · motorbike · cash · A→B courier for the general public. Prove demand with riders you already know.</p></div>
+    <div class="step v2"><h3>v2 — Payments & reach</h3><p class="muted">KBZPay / Wave digital payments · address autocomplete · surge pricing · scheduled & multi-stop deliveries.</p></div>
+    <div class="step v2"><h3>v2 — Bigger loads</h3><p class="muted">Add car & tricycle vehicle tiers for furniture, bulk and business shipments.</p></div>
+    <div class="step v3"><h3>v3 — New markets</h3><p class="muted">Expand to nearby townships and other Tanintharyi / Myanmar cities using the same platform.</p></div>
+    <div class="step v3"><h3>v3 — B2B & revenue lines</h3><p class="muted">Shop/business accounts & dashboards · bulk/API deliveries · subscriptions · in-app promotions & partner ads · food ordering add-on (menus) if demand appears.</p></div>
+  </div>
+</div></section>
+
+<!-- MARKET -->
+<section id="market"><div class="wrap">
+  <h2>Market & opportunity</h2>
+  <p class="lead">A proven global model, not yet built for Dawei.</p>
+  <div class="grid g2">
+    <div class="card">
+      <h4>🌏 Proven category</h4>
+      <p>On-demand courier ("parcel-hailing") works worldwide — <b>Lalamove, Grab Express, Borzo, Gojek GoSend</b>. DaweiDeli applies the model to an underserved local market.</p>
+    </div>
+    <div class="card">
+      <h4>🎯 First-mover in Dawei</h4>
+      <p>No dedicated delivery app serves Dawei today. Early entry builds the rider network and customer habit before any competitor arrives.</p>
+    </div>
+    <div class="card">
+      <h4>💵 Cash-friendly</h4>
+      <p>Cash is still dominant in Myanmar — paying the rider in cash matches how people already transact, lowering adoption friction.</p>
+    </div>
+    <div class="card">
+      <h4>📈 Clear growth path</h4>
+      <p>Start with one city and one vehicle; expand to payments, vehicle tiers, and new towns as the base grows.</p>
+    </div>
+  </div>
+</div></section>
+
+<!-- RISKS -->
+<section id="risks"><div class="wrap">
+  <h2>Risks & how we handle them</h2>
+  <table>
+    <tr><th>Risk</th><th>Mitigation</th></tr>
+    <tr><td>Chicken-and-egg: no riders → no orders</td><td>Launch with riders the founder already knows personally</td></tr>
+    <tr><td>Weak map/address data in Dawei</td><td>Pin-drop + landmark + phone is primary; no dependence on street addresses</td></tr>
+    <tr><td>Setting the right price</td><td>Admin-adjustable fees, validated with live test deliveries</td></tr>
+    <tr><td>Trust between strangers</td><td>Google sign-in, rider KYC, photo proof, in-app calling, two-way ratings</td></tr>
+    <tr><td>Cash handling</td><td>Delivery-fee-only — the app never collects item prices, so no large cash exposure</td></tr>
+    <tr><td>Running costs</td><td>Near-free stack (Supabase, Firebase, mobile Maps SDK free tier)</td></tr>
+  </table>
+</div></section>
+
+<!-- TECH & OPS -->
+<section id="tech"><div class="wrap">
+  <h2>Technology & operations</h2>
+  <div class="grid g2">
+    <div class="card">
+      <h4>🛠 Built to be lean</h4>
+      <ul class="clean">
+        <li>Flutter — one codebase for Android + iOS</li>
+        <li>Supabase (Postgres, Auth, Realtime, Storage)</li>
+        <li>Google Maps SDK + Google sign-in</li>
+        <li>Firebase Cloud Messaging for push</li>
+        <li>Near-free during the pilot</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>🧑‍💼 Operations</h4>
+      <ul class="clean">
+        <li>Run by the founder + 1–2 helpers</li>
+        <li>Admin with staff roles (dispatcher / support)</li>
+        <li>Rider approval, live dispatch, dispute handling</li>
+        <li>Registered business (unlocks wallet payments in v2)</li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<!-- DOCS -->
+<section id="docs"><div class="wrap">
+  <h2>Full documentation</h2>
+  <p class="lead">Everything behind this proposal is documented in detail.</p>
+  <div class="grid g4">
+    <a class="card" href="design/mockups.html" style="text-decoration:none;color:inherit;"><div class="ic">🎨</div><h4>UI Mockups</h4><p>All 55 interactive screens</p></a>
+    <a class="card" href="docs/research.md" style="text-decoration:none;color:inherit;"><div class="ic">🔎</div><h4>Research</h4><p>Market, data model, pricing</p></a>
+    <a class="card" href="docs/flows.md" style="text-decoration:none;color:inherit;"><div class="ic">🔀</div><h4>Flows</h4><p>Journeys, money, states</p></a>
+    <a class="card" href="docs/ui-ux.md" style="text-decoration:none;color:inherit;"><div class="ic">📐</div><h4>UI/UX Spec</h4><p>Screen specs & design system</p></a>
+  </div>
+</div></section>
+
+<footer>
+  <div class="wrap">
+    <div style="font-size:20px;font-weight:800;color:#fff;margin-bottom:6px;">📦 DaweiDeli</div>
+    <div>On-demand A→B delivery for Dawei, Myanmar · ဒဝယ် ပို့ဆောင်ရေး</div>
+    <div style="margin-top:12px;"><a href="design/mockups.html">View the app screens →</a></div>
+    <div style="margin-top:16px;opacity:.7;font-size:12px;">Business proposal · prepared 2026</div>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>DaweiDeli — Full UI Mockups</title>
+<style>
+  :root{
+    --primary:#1976D2; --primary-dark:#0D47A1; --accent:#2979FF;
+    --success:#2E9E5B; --danger:#E5484D; --surface:#fff; --bg:#F3F7FC;
+    --text:#13233A; --muted:#64748B; --line:#E2E8F0; --warn:#E0A106;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;font-family:'Inter','Noto Sans Myanmar','Segoe UI',system-ui,sans-serif;}
+  body{background:#0b1414;color:var(--text);padding:28px 20px 80px;}
+  h1{color:#fff;text-align:center;font-size:26px;margin-bottom:4px;}
+  .sub{color:#8fa3a3;text-align:center;margin-bottom:10px;font-size:14px;}
+  .nav{text-align:center;margin-bottom:24px;}
+  .nav a{color:#7fdbd6;font-size:13px;margin:0 8px;text-decoration:none;}
+  .wrap{display:flex;flex-wrap:wrap;gap:26px;justify-content:center;align-items:flex-start;}
+  .col-title{color:#fff;width:100%;text-align:center;font-size:20px;margin:42px 0 4px;font-weight:700;border-top:1px solid #243030;padding-top:28px;}
+  .col-note{color:#8fa3a3;width:100%;text-align:center;font-size:13px;margin-bottom:18px;}
+
+  /* phone frame */
+  .phone{width:290px;height:600px;background:var(--surface);border-radius:32px;
+    border:9px solid #1d2626;box-shadow:0 14px 40px rgba(0,0,0,.5);position:relative;overflow:hidden;display:flex;flex-direction:column;}
+  .label{color:#8fa3a3;text-align:center;font-size:12px;margin-top:8px;}
+
+  .map{flex:1;position:relative;background:linear-gradient(135deg,#dce9f7,#cfe0f5 40%,#e3eef9);overflow:hidden;}
+  .map::before{content:"";position:absolute;inset:0;
+     background-image:linear-gradient(rgba(255,255,255,.5) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.5) 1px,transparent 1px);
+     background-size:36px 36px;opacity:.6;}
+  .road{position:absolute;background:#fff;opacity:.9;}
+  .sea{position:absolute;right:-30px;top:-30px;width:150px;height:200px;background:#9ec3ec;border-radius:50%;opacity:.7;}
+  .pin{position:absolute;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:13px;font-weight:700;box-shadow:0 3px 8px rgba(0,0,0,.3);transform:translate(-50%,-50%);}
+  .pin.a{background:var(--success);} .pin.b{background:var(--danger);} .pin.d{background:var(--primary);font-size:14px;}
+  .me{position:absolute;width:16px;height:16px;border-radius:50%;background:#2b7fff;border:3px solid #fff;transform:translate(-50%,-50%);box-shadow:0 0 0 6px rgba(43,127,255,.25);}
+  .route{position:absolute;height:4px;background:var(--primary);border-radius:3px;transform-origin:left center;}
+  .center-pin{position:absolute;left:50%;top:45%;transform:translate(-50%,-100%);font-size:30px;z-index:4;}
+
+  .topbar{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;padding:14px;z-index:5;}
+  .chip{min-width:38px;height:38px;padding:0 10px;border-radius:20px;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,.15);font-size:15px;}
+
+  .sheet{background:var(--surface);border-radius:22px 22px 0 0;box-shadow:0 -6px 24px rgba(0,0,0,.12);padding:16px 16px 18px;position:relative;z-index:6;}
+  .grab{width:40px;height:4px;background:var(--line);border-radius:3px;margin:0 auto 14px;}
+  .mm{font-family:'Noto Sans Myanmar',sans-serif;}
+  .where{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:14px;padding:13px 14px;background:var(--bg);}
+  .where .t1{font-size:16px;font-weight:600;} .where .t2{font-size:12px;color:var(--muted);}
+  .recent{display:flex;align-items:center;gap:10px;padding:11px 4px;font-size:14px;border-bottom:1px solid var(--line);}
+  .recent:last-child{border:none;}
+
+  .field{border:1px solid var(--line);border-radius:12px;padding:11px 12px;margin:8px 0;display:flex;gap:10px;align-items:center;font-size:14px;}
+  .dot{width:12px;height:12px;border-radius:50%;flex:none;}
+  .dot.a{background:var(--success);} .dot.b{background:var(--danger);}
+  .meta{display:flex;gap:14px;color:var(--muted);font-size:12px;margin:2px 0 0 22px;}
+
+  .btn{display:block;width:100%;border:none;border-radius:14px;padding:14px;font-size:15px;font-weight:700;color:#fff;background:var(--accent);margin-top:14px;cursor:pointer;text-align:center;}
+  .btn.teal{background:var(--primary);} .btn.ghost{background:#fff;color:var(--primary);border:1.5px solid var(--primary);}
+  .btn.grey{background:#dfe5e5;color:#8a9a9a;}
+
+  .row{display:flex;justify-content:space-between;font-size:14px;padding:6px 0;}
+  .row.total{font-weight:700;font-size:16px;border-top:1px dashed var(--line);margin-top:6px;padding-top:10px;}
+  .vehicle{display:flex;align-items:center;gap:12px;border:2px solid var(--primary);border-radius:14px;padding:12px;margin-bottom:10px;background:#eaf2fd;}
+  .vehicle .big{font-size:24px;} .vehicle .n{font-weight:700;font-size:15px;} .vehicle .s{font-size:12px;color:var(--muted);} .vehicle .p{margin-left:auto;font-weight:700;color:var(--primary);}
+
+  .driver{display:flex;align-items:center;gap:12px;}
+  .ava{width:46px;height:46px;border-radius:50%;background:var(--primary);color:#fff;display:flex;align-items:center;justify-content:center;font-size:20px;flex:none;}
+  .acts{display:flex;gap:10px;margin-top:12px;} .acts .btn{margin:0;}
+
+  .stepper{margin:4px 0 2px;}
+  .step{display:flex;align-items:center;gap:10px;padding:5px 0;font-size:14px;color:var(--muted);}
+  .step .mk{width:14px;height:14px;border-radius:50%;border:2px solid var(--line);flex:none;}
+  .step.done{color:var(--text);} .step.done .mk{background:var(--success);border-color:var(--success);}
+  .step.now{color:var(--text);font-weight:700;} .step.now .mk{background:var(--primary);border-color:var(--primary);}
+
+  .radar{width:90px;height:90px;border-radius:50%;background:radial-gradient(var(--primary),transparent 70%);margin:10px auto;display:flex;align-items:center;justify-content:center;font-size:30px;animation:pulse 1.6s infinite;}
+  @keyframes pulse{0%{transform:scale(.9);opacity:.6}50%{transform:scale(1.05);opacity:1}100%{transform:scale(.9);opacity:.6}}
+  .online{margin:auto;width:150px;height:150px;border-radius:50%;background:var(--success);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:18px;font-weight:700;box-shadow:0 8px 24px rgba(46,158,91,.5);}
+  .offline{background:#b7c2c2;box-shadow:none;}
+  .earn{position:absolute;top:14px;right:14px;background:#fff;border-radius:12px;padding:8px 12px;font-size:13px;font-weight:700;box-shadow:0 2px 8px rgba(0,0,0,.12);z-index:5;}
+  .timer{background:var(--accent);color:#fff;border-radius:20px;padding:3px 12px;font-size:12px;font-weight:700;display:inline-block;margin-bottom:8px;}
+
+  /* generic content screens */
+  .screen{flex:1;background:var(--bg);overflow:auto;}
+  .appbar{background:var(--primary);color:#fff;padding:16px 16px;font-size:17px;font-weight:700;display:flex;align-items:center;gap:12px;}
+  .pad{padding:14px;}
+  .card{background:#fff;border-radius:14px;padding:13px;margin-bottom:10px;box-shadow:0 1px 4px rgba(0,0,0,.05);}
+  .inp{background:#fff;border:1px solid var(--line);border-radius:12px;padding:13px;margin:8px 0;font-size:15px;color:var(--muted);}
+  .otp{display:flex;gap:8px;justify-content:center;margin:16px 0;}
+  .otp span{width:40px;height:50px;border:1.5px solid var(--primary);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:700;}
+  .logo{font-size:30px;font-weight:800;color:var(--primary);text-align:center;}
+  .pill{display:inline-block;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:700;}
+  .pill.ok{background:#e4f6ec;color:var(--success);} .pill.pend{background:#fdf3d7;color:var(--warn);} .pill.new{background:#e1ecfd;color:var(--accent);}
+  .listrow{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);font-size:14px;}
+  .listrow:last-child{border:none;}
+  .center{text-align:center;}
+  .big-amt{font-size:30px;font-weight:800;color:var(--primary);}
+  .uploadbox{border:2px dashed var(--line);border-radius:14px;padding:22px;text-align:center;color:var(--muted);margin:8px 0;font-size:13px;}
+
+  /* desktop/admin frame */
+  .desktop{width:620px;background:#fff;border-radius:12px;border:1px solid #2a3636;box-shadow:0 14px 40px rgba(0,0,0,.5);overflow:hidden;}
+  .d-top{background:#0f1a1a;color:#9fb3b3;padding:9px 14px;font-size:12px;display:flex;gap:8px;align-items:center;}
+  .d-dot{width:11px;height:11px;border-radius:50%;}
+  .d-body{display:flex;height:430px;}
+  .d-side{width:150px;background:var(--primary-dark);color:#cfe0f5;padding:12px 8px;font-size:12px;overflow:auto;flex:none;}
+  .d-side .brand{color:#fff;font-weight:800;font-size:15px;margin-bottom:12px;padding-left:6px;}
+  .d-side .mi{padding:7px 9px;border-radius:7px;margin-bottom:2px;white-space:nowrap;}
+  .d-side .mi.on{background:rgba(255,255,255,.16);color:#fff;font-weight:700;}
+  .d-main{flex:1;padding:16px;overflow:auto;background:var(--bg);}
+  .kpi{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:12px;}
+  .kpi .k{background:#fff;border-radius:10px;padding:12px;box-shadow:0 1px 4px rgba(0,0,0,.05);}
+  .kpi .k .v{font-size:20px;font-weight:800;color:var(--primary);}
+  .kpi .k .l{font-size:11px;color:var(--muted);}
+  .bars{display:flex;align-items:flex-end;gap:6px;height:90px;padding-top:8px;}
+  .bars span{flex:1;background:var(--accent);border-radius:3px 3px 0 0;opacity:.85;}
+  .filters{display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap;}
+  .filters .f{background:#fff;border:1px solid var(--line);border-radius:16px;padding:4px 11px;font-size:11px;}
+  .filters .f.on{background:var(--primary);color:#fff;border-color:var(--primary);}
+  .btn-sm{display:inline-block;width:auto;padding:5px 12px;margin:0;font-size:11px;border:none;border-radius:7px;background:var(--primary);color:#fff;cursor:pointer;font-weight:700;}
+  .btn-sm.red{background:var(--danger);} .btn-sm.ghost{background:#fff;color:var(--primary);border:1px solid var(--primary);}
+  table{width:100%;border-collapse:collapse;font-size:12px;background:#fff;border-radius:8px;overflow:hidden;}
+  th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);}
+  th{background:#eef3f3;color:var(--muted);font-weight:700;}
+  .mini-map{height:100%;background:linear-gradient(135deg,#dce9f7,#e3eef9);border-radius:8px;position:relative;}
+  .toast{position:absolute;bottom:18px;left:14px;right:14px;background:#13233A;color:#fff;border-radius:10px;padding:12px 14px;font-size:13px;box-shadow:0 6px 20px rgba(0,0,0,.3);z-index:10;display:flex;gap:8px;align-items:center;}
+  .toast.err{background:var(--danger);} .toast.ok{background:var(--success);}
+  .sysprompt{position:absolute;inset:0;background:rgba(0,0,0,.4);display:flex;align-items:flex-end;justify-content:center;z-index:10;}
+  .sysprompt .box{background:#fff;border-radius:16px 16px 0 0;padding:20px 18px;width:100%;text-align:center;}
+  .skel{background:linear-gradient(90deg,#e7eef5,#f6fafd,#e7eef5);border-radius:8px;height:14px;margin:9px 0;animation:sh 1.4s infinite;}
+  .skel.lg{height:46px;} .skel.w60{width:60%;} .skel.w40{width:40%;}
+  @keyframes sh{0%{opacity:.55}50%{opacity:1}100%{opacity:.55}}
+  .surge{background:#fff3cd;color:#8a6d00;border:1px solid #ffe08a;border-radius:10px;padding:7px 10px;font-size:11px;font-weight:700;margin-bottom:8px;display:flex;align-items:center;gap:6px;}
+  .reason{display:flex;align-items:center;gap:10px;padding:12px;border:1px solid var(--line);border-radius:10px;margin:7px 0;font-size:14px;}
+  .reason.sel{border-color:var(--primary);background:#eaf2fd;font-weight:700;}
+  .bignote{text-align:center;padding:0 24px;color:var(--muted);font-size:13px;}
+  .tip{display:flex;gap:8px;justify-content:center;margin:10px 0;}
+  .tip .t{flex:1;border:1px solid var(--line);border-radius:10px;padding:10px 0;text-align:center;font-weight:700;font-size:14px;}
+  .tip .t.sel{border-color:var(--primary);background:#eaf2fd;color:var(--primary);}
+</style>
+</head>
+<body>
+  <h1>DaweiDeli — Full UI Mockups</h1>
+  <div class="sub">A → B courier for Dawei · all screens · blue/white · Burmese-first</div>
+  <div class="nav"><a href="#customer">Customer (14)</a> · <a href="#driver">Driver (10)</a> · <a href="#admin">Admin (14)</a> · <a href="#states">States & edge cases (17)</a></div>
+
+  <!-- ===================== CUSTOMER ===================== -->
+  <div class="col-title" id="customer">Customer app — 14 screens</div>
+  <div class="col-note">Google sign-in → booking → tracking → history/profile</div>
+  <div class="wrap">
+
+    <!-- C0 Splash / language -->
+    <div><div class="phone"><div class="screen" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:#fff;">
+      <div class="logo">DaweiDeli</div>
+      <div class="mm" style="color:var(--muted);">ဒဝယ် ပို့ဆောင်ရေး</div>
+      <div style="width:70%;">
+        <button class="btn teal">မြန်မာ</button>
+        <button class="btn ghost">English</button>
+      </div>
+    </div></div><div class="label">C0 · Splash / language</div></div>
+
+    <!-- C1 Google sign-in -->
+    <div><div class="phone"><div class="screen"><div class="pad" style="display:flex;flex-direction:column;height:100%;">
+      <div class="logo" style="font-size:24px;margin:50px 0 6px;">📦 DaweiDeli</div>
+      <div class="center mm" style="color:var(--muted);margin-bottom:auto;">ဒဝယ် ပို့ဆောင်ရေး</div>
+      <div style="margin-bottom:30px;">
+        <button class="btn" style="background:#fff;color:#3c4043;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;gap:10px;"><span style="font-weight:800;color:#4285F4;">G</span> Continue with Google</button>
+        <div class="center" style="color:var(--muted);font-size:11px;margin:12px 0;">— or —</div>
+        <button class="btn ghost" style="font-size:13px;">Sign in with phone</button>
+        <div class="center" style="color:var(--muted);font-size:10px;margin-top:14px;">By continuing you agree to our Terms</div>
+      </div>
+    </div></div></div><div class="label">C1 · Google sign-in</div></div>
+
+    <!-- C1b add phone (one-time after first login) -->
+    <div><div class="phone"><div class="screen"><div class="appbar">One last thing</div><div class="pad">
+      <div class="card center" style="margin-top:8px;"><div class="ava" style="margin:0 auto 6px;">🧑</div><b>Ma Thanda</b><div style="color:var(--muted);font-size:12px;">thanda@gmail.com ✓</div></div>
+      <div style="font-weight:700;margin-top:6px;">Add your phone number</div>
+      <div style="color:var(--muted);font-size:12px;margin-bottom:4px;">Drivers call this to reach you about pickups.</div>
+      <div class="inp">🇲🇲 +95 | 9 ___ ___ ___</div>
+      <button class="btn teal mm">သိမ်းမည် · Save & continue</button>
+    </div></div></div><div class="label">C1b · Add phone (once)</div></div>
+
+    <!-- C2 Home -->
+    <div><div class="phone"><div class="map"><div class="sea"></div>
+      <div class="road" style="top:120px;left:0;right:0;height:10px;"></div>
+      <div class="road" style="top:0;bottom:0;left:120px;width:10px;"></div>
+      <div class="me" style="left:140px;top:150px;"></div>
+      <div class="topbar"><div class="chip">☰</div><div class="chip">🔔</div></div></div>
+      <div class="sheet"><div class="grab"></div>
+        <div class="where"><span>📦</span><div><div class="t1 mm">ဘယ်ကိုပို့မလဲ?</div><div class="t2">Where to deliver?</div></div></div>
+        <div style="margin-top:12px;"><div class="recent">🕑 Myoma Market</div><div class="recent">🕑 Dawei General Hospital</div></div>
+      </div></div><div class="label">C2 · Home</div></div>
+
+    <!-- C3 Set A — search + autocomplete -->
+    <div><div class="phone"><div class="screen" style="background:#fff;"><div class="appbar">← Set pickup (A)</div><div class="pad">
+      <div class="field" style="margin:0 0 6px;"><span class="dot a"></span><input style="border:none;outline:none;font-size:14px;width:100%;" placeholder="Search address or landmark" value="Shwe Ta" /></div>
+      <div class="card" style="padding:4px 0;margin-bottom:10px;">
+        <div class="listrow" style="padding:11px 12px;"><span>🎯 <b>Use my current location</b></span><span></span></div>
+        <div class="listrow" style="padding:11px 12px;"><span>📍 <b>Shwe Taung</b> St, Dawei</span><span style="color:var(--muted);font-size:12px;">0.3 km</span></div>
+        <div class="listrow" style="padding:11px 12px;"><span>📍 <b>Shwe Taung</b> Market</span><span style="color:var(--muted);font-size:12px;">0.8 km</span></div>
+        <div class="listrow" style="padding:11px 12px;"><span>🕑 Home (saved)</span><span></span></div>
+      </div>
+      <div style="color:var(--muted);font-size:12px;text-align:center;">— or —</div>
+      <button class="btn ghost" style="font-size:13px;">🗺 Drop a pin on the map</button>
+    </div></div></div><div class="label">C3 · Set pickup — search / autofill</div></div>
+
+    <!-- C3b Confirm A&B on map -->
+    <div><div class="phone"><div class="map"><div class="sea"></div>
+      <div class="road" style="top:160px;left:0;right:0;height:10px;"></div>
+      <div class="center-pin">🟢</div>
+      <div class="topbar"><div class="chip">←</div><div class="chip">Drag to adjust A</div></div></div>
+      <div class="sheet"><div class="grab"></div>
+        <div class="field"><span class="dot a"></span><div><b>Pickup (A)</b><br><span style="color:var(--muted)">Shwe Taung St · GPS pin</span></div></div>
+        <div class="meta">📞 Phone · 📝 Note (e.g. "red gate")</div>
+        <div class="field"><span class="dot b"></span><div><b>Drop-off (B)</b><br><span style="color:var(--muted)">Search or tap map</span></div></div>
+        <div class="meta">📞 Phone · 📝 Note</div>
+        <button class="btn teal mm">နေရာ အတည်ပြုမည် · Confirm points</button>
+      </div></div><div class="label">C3b · Confirm on map (+ note)</div></div>
+
+    <!-- C4 Price -->
+    <div><div class="phone"><div class="map"><div class="sea"></div>
+      <div class="pin a" style="left:70px;top:90px;">A</div><div class="pin b" style="left:220px;top:200px;">B</div>
+      <div class="route" style="left:70px;top:90px;width:185px;transform:rotate(36deg);"></div>
+      <div class="topbar"><div class="chip">←</div><div class="chip">3.2 km</div></div></div>
+      <div class="sheet"><div class="grab"></div>
+        <div class="vehicle"><span class="big">🏍</span><div><div class="n">Motorbike</div><div class="s">~12 min · up to 10kg</div></div><div class="p">2,000 Ks</div></div>
+        <div class="row"><span>💵 Pay fee with</span><span><b>Cash / KBZPay ▾</b></span></div>
+        <div class="row"><span>Distance</span><span>3.2 km</span></div>
+        <div class="row"><span>Delivery fee</span><span>2,000 Ks</span></div>
+        <div class="row total"><span>Total</span><span>2,000 Ks</span></div>
+        <button class="btn mm">ကား ရှာမည် · Find a driver</button>
+      </div></div><div class="label">C4 · Price & vehicle</div></div>
+
+    <!-- C5 Finding -->
+    <div><div class="phone"><div class="map"><div class="sea"></div><div class="me" style="left:150px;top:150px;"></div></div>
+      <div class="sheet"><div class="grab"></div><div class="radar">🔎</div>
+        <div class="center mm" style="font-weight:700;font-size:16px;">ကား ရှာနေသည်…</div>
+        <div class="center" style="color:var(--muted);font-size:13px;margin-top:4px;">Finding a nearby driver</div>
+        <button class="btn ghost" style="margin-top:16px;">Cancel</button>
+      </div></div><div class="label">C5 · Finding driver</div></div>
+
+    <!-- C6 Assigned -->
+    <div><div class="phone"><div class="map"><div class="sea"></div>
+      <div class="pin a" style="left:80px;top:110px;">A</div><div class="pin d" style="left:200px;top:210px;">🏍</div>
+      <div class="route" style="left:80px;top:110px;width:140px;transform:rotate(40deg);"></div></div>
+      <div class="sheet"><div class="grab"></div>
+        <div class="driver"><div class="ava">🧑</div><div><b>Ko Aung</b> ⭐ 4.8<br><span style="color:var(--muted);font-size:13px;">1A/2345 · Honda · arriving 4 min</span></div></div>
+        <div class="acts"><button class="btn teal">📞 Call</button><button class="btn ghost">💬 Message</button></div>
+        <div class="center" style="margin-top:10px;color:var(--muted);font-size:12px;">Verify plate 1A/2345 before handing over</div>
+      </div></div><div class="label">C6 · Driver found / assigned</div></div>
+
+    <!-- C7 Tracking -->
+    <div><div class="phone"><div class="map"><div class="sea"></div>
+      <div class="pin a" style="left:80px;top:100px;">A</div><div class="pin b" style="left:220px;top:210px;">B</div><div class="pin d" style="left:140px;top:150px;">🏍</div>
+      <div class="route" style="left:80px;top:100px;width:170px;transform:rotate(36deg);"></div></div>
+      <div class="sheet"><div class="grab"></div>
+        <div class="stepper"><div class="step done"><span class="mk"></span>Picked up</div><div class="step now"><span class="mk"></span>In transit</div><div class="step"><span class="mk"></span>Delivered</div></div>
+        <div class="driver" style="margin-top:8px;"><div class="ava">🧑</div><div><b>Ko Aung</b> ⭐ 4.8<br><span style="color:var(--muted);font-size:13px;">1A/2345 · Honda</span></div></div>
+        <div class="acts"><button class="btn teal">📞 Call</button><button class="btn ghost">💬 Message</button></div>
+      </div></div><div class="label">C7 · Live tracking</div></div>
+
+    <!-- C8 Delivered -->
+    <div><div class="phone"><div class="map" style="display:flex;align-items:center;justify-content:center;"><div style="font-size:70px;">✅</div></div>
+      <div class="sheet"><div class="grab"></div>
+        <div class="center" style="font-weight:700;font-size:18px;">Delivered!</div>
+        <div class="center" style="color:var(--muted);font-size:13px;margin:4px 0 12px;">Paid 2,000 Ks (cash)</div>
+        <div class="center">Rate Ko Aung</div>
+        <div class="center" style="font-size:26px;letter-spacing:4px;margin:6px 0;">⭐⭐⭐⭐⭐</div>
+        <button class="btn ghost">Add tip (optional)</button>
+        <button class="btn teal mm">ပြီးပါပြီ · Done</button>
+      </div></div><div class="label">C8 · Delivered & rate</div></div>
+
+    <!-- C9 History -->
+    <div><div class="phone"><div class="screen"><div class="appbar">← Order history</div><div class="pad">
+      <div class="card"><div style="display:flex;justify-content:space-between;"><b>Myoma Mkt → Hospital</b><span class="pill ok">Done</span></div><div style="color:var(--muted);font-size:12px;margin-top:4px;">6 Dec · 2,000 Ks · Ko Aung</div></div>
+      <div class="card"><div style="display:flex;justify-content:space-between;"><b>Home → Office</b><span class="pill ok">Done</span></div><div style="color:var(--muted);font-size:12px;margin-top:4px;">4 Dec · 1,500 Ks · Ma Su</div></div>
+      <div class="card"><div style="display:flex;justify-content:space-between;"><b>Shop → Home</b><span class="pill" style="background:#fde8e8;color:var(--danger);">Cancelled</span></div><div style="color:var(--muted);font-size:12px;margin-top:4px;">2 Dec · —</div></div>
+    </div></div></div><div class="label">C9 · Order history</div></div>
+
+    <!-- C10 Receipt -->
+    <div><div class="phone"><div class="screen"><div class="appbar">← Receipt</div><div class="pad">
+      <div class="card"><div class="row"><span>Pickup (A)</span><b>Myoma Market</b></div><div class="row"><span>Drop-off (B)</span><b>Dawei Hospital</b></div><div class="row"><span>Distance</span><span>3.2 km</span></div></div>
+      <div class="card"><div class="row"><span>Delivery fee</span><span>2,000 Ks</span></div><div class="row"><span>Paid with</span><span>Cash</span></div><div class="row total"><span>Total paid</span><span>2,000 Ks</span></div></div>
+      <div class="card"><b style="font-size:13px;">Proof photos</b><div style="display:flex;gap:8px;margin-top:8px;"><div class="uploadbox" style="flex:1;margin:0;">📷 Pickup</div><div class="uploadbox" style="flex:1;margin:0;">📷 Delivered</div></div></div>
+    </div></div></div><div class="label">C10 · Order detail / receipt</div></div>
+
+    <!-- C11 Profile -->
+    <div><div class="phone"><div class="screen"><div class="appbar">← Profile</div><div class="pad">
+      <div class="card center"><div class="ava" style="margin:0 auto 8px;">🧑</div><b>Ma Thanda</b><div style="color:var(--muted);font-size:13px;">+95 9 123 456 789</div></div>
+      <div class="card"><div class="listrow">📍 Saved places<span>›</span></div><div class="listrow">🌐 Language · မြန်မာ<span>›</span></div><div class="listrow">💳 Payment methods<span>›</span></div><div class="listrow">❓ Help & support<span>›</span></div><div class="listrow" style="color:var(--danger);">↩ Log out<span></span></div></div>
+    </div></div></div><div class="label">C11 · Profile / menu</div></div>
+
+  </div>
+
+  <!-- ===================== DRIVER ===================== -->
+  <div class="col-title" id="driver">Driver app — 10 screens</div>
+  <div class="col-note">OTP → KYC → online → job → earnings</div>
+  <div class="wrap">
+
+    <!-- D0 Google sign-in -->
+    <div><div class="phone"><div class="screen"><div class="pad" style="display:flex;flex-direction:column;height:100%;">
+      <div class="logo" style="font-size:22px;margin:50px 0 6px;">🏍 DaweiDeli Driver</div>
+      <div class="center mm" style="color:var(--muted);margin-bottom:auto;">ယာဉ်မောင်း အကောင့်</div>
+      <div style="margin-bottom:30px;">
+        <button class="btn" style="background:#fff;color:#3c4043;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;gap:10px;"><span style="font-weight:800;color:#4285F4;">G</span> Continue with Google</button>
+        <div class="center" style="color:var(--muted);font-size:11px;margin:12px 0;">— or —</div>
+        <button class="btn ghost" style="font-size:13px;">Sign in with phone</button>
+      </div>
+    </div></div></div><div class="label">D0 · Google sign-in</div></div>
+
+    <!-- D1 KYC -->
+    <div><div class="phone"><div class="screen"><div class="appbar">Driver registration</div><div class="pad">
+      <div style="font-size:12px;color:var(--muted);margin-bottom:6px;">Step 2 of 4</div>
+      <div class="uploadbox">📷 Tap to photograph your NRC / ID</div>
+      <div class="uploadbox">🤳 Take a selfie</div>
+      <div class="inp">🏍 Plate number — 1A/____</div>
+      <div class="inp">Vehicle — Motorbike ▾</div>
+      <button class="btn teal mm">ဆက်လက်မည် · Continue</button>
+    </div></div></div><div class="label">D1 · KYC / registration</div></div>
+
+    <!-- D2 Pending -->
+    <div><div class="phone"><div class="screen" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#fff;">
+      <div style="font-size:60px;">⏳</div>
+      <b style="font-size:18px;">Under review</b>
+      <div class="center mm" style="color:var(--muted);padding:0 30px;">သင့်အချက်အလက်များ စစ်ဆေးနေပါသည်။ ၂၄ နာရီအတွင်း အကြောင်းကြားပါမည်။</div>
+      <span class="pill pend">PENDING APPROVAL</span>
+    </div></div><div class="label">D2 · Pending approval</div></div>
+
+    <!-- D3 Online -->
+    <div><div class="phone"><div class="map" style="display:flex;"><div class="sea"></div>
+      <div class="earn">Today 24,000 Ks</div>
+      <div class="online mm">🟢<br>ONLINE<br><span style="font-size:13px;font-weight:500;">အွန်လိုင်း</span></div></div>
+      <div class="sheet"><div class="grab"></div>
+        <div class="driver"><div class="ava">🧑</div><div><b>Ko Aung</b><br><span style="color:var(--muted);font-size:13px;">⭐ 4.8 · Motorbike · 1A/2345</span></div></div>
+      </div></div><div class="label">D3 · Go online</div></div>
+
+    <!-- D4 Incoming -->
+    <div><div class="phone"><div class="map"><div class="sea"></div>
+      <div class="pin a" style="left:80px;top:110px;">A</div><div class="pin b" style="left:210px;top:220px;">B</div></div>
+      <div class="sheet"><div class="grab"></div>
+        <span class="timer">NEW JOB · ⏱ 15s</span>
+        <div class="row"><span class="dot a"></span> Myoma Market (A)</div>
+        <div class="row"><span class="dot b"></span> Dawei Hospital (B)</div>
+        <div class="row"><span>3.2 km · ~12 min</span><span><b>Fee 2,000 Ks</b></span></div>
+        <div class="row"><span>📝 Note</span><span style="color:var(--muted);">Handle with care</span></div>
+        <div class="acts"><button class="btn ghost">Decline</button><button class="btn mm">လက်ခံမည် · Accept</button></div>
+      </div></div><div class="label">D4 · Incoming job</div></div>
+
+    <!-- D5 Pickup -->
+    <div><div class="phone"><div class="map"><div class="sea"></div>
+      <div class="pin a" style="left:90px;top:120px;">A</div><div class="pin d" style="left:170px;top:200px;">🏍</div>
+      <div class="route" style="left:90px;top:120px;width:110px;transform:rotate(45deg);"></div></div>
+      <div class="sheet"><div class="grab"></div>
+        <div style="font-weight:700;">Go to pickup (A)</div>
+        <div style="color:var(--muted);font-size:13px;margin:4px 0 10px;">Myoma Market · 600 m</div>
+        <button class="btn ghost">📞 Call sender</button>
+        <button class="btn teal mm">📷 ကုန်ယူပြီ · Picked up</button>
+      </div></div><div class="label">D5 · Pickup (photo proof)</div></div>
+
+    <!-- D6 Dropoff -->
+    <div><div class="phone"><div class="map"><div class="sea"></div>
+      <div class="pin d" style="left:120px;top:140px;">🏍</div><div class="pin b" style="left:210px;top:210px;">B</div>
+      <div class="route" style="left:120px;top:140px;width:110px;transform:rotate(38deg);"></div></div>
+      <div class="sheet"><div class="grab"></div>
+        <div style="font-weight:700;">Go to drop-off (B)</div>
+        <div style="color:var(--muted);font-size:13px;margin:4px 0 8px;">Dawei Hospital · 1.2 km</div>
+        <div class="card" style="background:#eaf2fd;border:1px solid #c7ddf7;"><div class="row"><span>Collect delivery fee</span><b style="color:var(--accent);">2,000 Ks</b></div><div style="font-size:11px;color:var(--muted);">cash — or already paid by KBZPay</div></div>
+        <button class="btn ghost">📞 Call receiver</button>
+        <button class="btn teal mm">📷 ပို့ပြီး · Delivered</button>
+      </div></div><div class="label">D6 · Drop-off (fee + proof)</div></div>
+
+    <!-- D7 Job complete -->
+    <div><div class="phone"><div class="screen" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:#fff;">
+      <div style="font-size:56px;">🎉</div><b style="font-size:18px;">Job complete</b>
+      <div class="big-amt">+2,000 Ks</div>
+      <div class="center" style="color:var(--muted);font-size:13px;">Delivery fee earned · 2,000 Ks<br>paid by customer (cash)</div>
+      <div style="width:75%;margin-top:10px;"><button class="btn teal mm">နောက်တစ်ခု · Next job</button></div>
+    </div></div><div class="label">D7 · Job complete</div></div>
+
+    <!-- D8 Earnings -->
+    <div><div class="phone"><div class="screen"><div class="appbar">← Earnings</div><div class="pad">
+      <div class="card center"><div style="color:var(--muted);font-size:12px;">Today</div><div class="big-amt">24,000 Ks</div><div style="color:var(--muted);font-size:12px;">12 jobs</div></div>
+      <div class="card"><div class="row"><span>This week</span><b>138,000 Ks</b></div><div class="row"><span>Jobs</span><span>71</span></div></div>
+      <div class="card" style="background:#eaf2fd;border:1px solid #c7ddf7;"><div class="row"><span><b>Commission owed</b><br><span style="font-size:11px;color:var(--muted);">15% of cash-paid fees</span></span><b style="color:var(--accent);">20,700 Ks</b></div><button class="btn mm" style="margin-top:8px;">ငွေ ပေးသွင်းမည် · Settle</button></div>
+    </div></div></div><div class="label">D8 · Earnings & commission</div></div>
+
+    <!-- D9 Driver profile -->
+    <div><div class="phone"><div class="screen"><div class="appbar">← Profile</div><div class="pad">
+      <div class="card center"><div class="ava" style="margin:0 auto 8px;">🧑</div><b>Ko Aung</b> <span class="pill ok">Approved</span><div style="color:var(--muted);font-size:13px;margin-top:4px;">⭐ 4.8 · 1A/2345 · Motorbike</div></div>
+      <div class="card"><div class="listrow">🪪 KYC documents<span>✓</span></div><div class="listrow">💳 Payout — KBZPay<span>›</span></div><div class="listrow">🌐 Language · မြန်မာ<span>›</span></div><div class="listrow" style="color:var(--danger);">↩ Log out<span></span></div></div>
+    </div></div></div><div class="label">D9 · Profile</div></div>
+
+  </div>
+
+  <!-- ===================== ADMIN ===================== -->
+  <div class="col-title" id="admin">Admin web — 14 screens (full operator dashboard)</div>
+  <div class="col-note">Everything needed to run DaweiDeli day-to-day</div>
+  <div class="wrap">
+
+    <!-- A1 Dashboard -->
+    <div><div class="desktop">
+      <div class="d-top"><span class="d-dot" style="background:#ff5f57"></span><span class="d-dot" style="background:#febc2e"></span><span class="d-dot" style="background:#28c840"></span><span>admin.daweideli.com — Dashboard</span></div>
+      <div class="d-body"><div class="d-side"><div class="brand">DaweiDeli</div><div class="mi on">📊 Dashboard</div><div class="mi">🗺 Dispatch</div><div class="mi">📋 Orders</div><div class="mi">🏍 Drivers</div><div class="mi">🪪 Approvals</div><div class="mi">👤 Customers</div><div class="mi">⚠️ Disputes</div><div class="mi">💲 Pricing</div><div class="mi">💵 Payouts</div><div class="mi">🎟 Promotions</div><div class="mi">📈 Reports</div><div class="mi">📢 Announce</div><div class="mi">⚙️ Settings</div></div>
+        <div class="d-main">
+          <div class="kpi"><div class="k"><div class="v">8</div><div class="l">Active orders</div></div><div class="k"><div class="v">14</div><div class="l">Drivers online</div></div><div class="k"><div class="v">142</div><div class="l">Deliveries today</div></div></div>
+          <div class="kpi"><div class="k"><div class="v">284k</div><div class="l">Fees today (Ks)</div></div><div class="k"><div class="v">42k</div><div class="l">Commission today</div></div><div class="k"><div class="v">13m</div><div class="l">Avg delivery</div></div></div>
+          <div class="card"><b style="font-size:12px;">Deliveries — last 7 days</b><div class="bars"><span style="height:40%"></span><span style="height:55%"></span><span style="height:50%"></span><span style="height:70%"></span><span style="height:65%"></span><span style="height:90%"></span><span style="height:80%"></span></div></div>
+        </div>
+      </div></div><div class="label">A1 · Dashboard (KPIs)</div></div>
+
+    <!-- A2 Dispatch -->
+    <div><div class="desktop">
+      <div class="d-top"><span class="d-dot" style="background:#ff5f57"></span><span class="d-dot" style="background:#febc2e"></span><span class="d-dot" style="background:#28c840"></span><span>admin.daweideli.com — Live dispatch</span></div>
+      <div class="d-body"><div class="d-side"><div class="brand">DaweiDeli</div><div class="mi">📊 Dashboard</div><div class="mi on">🗺 Dispatch</div><div class="mi">📋 Orders</div><div class="mi">🏍 Drivers</div><div class="mi">🪪 Approvals</div><div class="mi">👤 Customers</div><div class="mi">⚠️ Disputes</div><div class="mi">💲 Pricing</div><div class="mi">💵 Payouts</div><div class="mi">🎟 Promotions</div><div class="mi">📈 Reports</div><div class="mi">📢 Announce</div><div class="mi">⚙️ Settings</div></div>
+        <div class="d-main" style="display:flex;gap:10px;padding:10px;">
+          <div class="mini-map" style="flex:1;"><div class="pin a" style="left:70px;top:70px;">A</div><div class="pin b" style="left:230px;top:170px;">B</div><div class="pin d" style="left:150px;top:110px;">🏍</div><div class="pin d" style="left:250px;top:70px;">🏍</div><div style="position:absolute;top:8px;left:8px;background:#fff;border-radius:8px;padding:5px 9px;font-size:10px;font-weight:700;">8 active · 14 online</div></div>
+          <div style="width:150px;font-size:11px;"><div class="card" style="padding:8px;"><b>#1042</b> in transit<br><span style="color:var(--muted)">Ko Aung · 2.1km left</span></div><div class="card" style="padding:8px;"><b>#1040</b> searching…<br><button class="btn-sm" style="margin-top:4px;">Assign driver</button></div></div>
+        </div>
+      </div></div><div class="label">A2 · Live dispatch</div></div>
+
+    <!-- A3 Orders -->
+    <div><div class="desktop">
+      <div class="d-top"><span class="d-dot" style="background:#ff5f57"></span><span class="d-dot" style="background:#febc2e"></span><span class="d-dot" style="background:#28c840"></span><span>admin.daweideli.com — Orders</span></div>
+      <div class="d-body"><div class="d-side"><div class="brand">DaweiDeli</div><div class="mi">📊 Dashboard</div><div class="mi">🗺 Dispatch</div><div class="mi on">📋 Orders</div><div class="mi">🏍 Drivers</div><div class="mi">🪪 Approvals</div><div class="mi">👤 Customers</div><div class="mi">⚠️ Disputes</div><div class="mi">💲 Pricing</div><div class="mi">💵 Payouts</div><div class="mi">🎟 Promotions</div><div class="mi">📈 Reports</div><div class="mi">📢 Announce</div><div class="mi">⚙️ Settings</div></div>
+        <div class="d-main">
+          <div class="filters"><span class="f on">All</span><span class="f">Searching</span><span class="f">In transit</span><span class="f">Delivered</span><span class="f">Cancelled</span><span class="f">🔎 Search</span></div>
+          <table><tr><th>#</th><th>Route</th><th>Customer</th><th>Driver</th><th>Fee</th><th>Status</th></tr>
+          <tr><td>1042</td><td>Myoma→Hospital</td><td>Ma Thanda</td><td>Ko Aung</td><td>2,000</td><td><span class="pill new">in transit</span></td></tr>
+          <tr><td>1041</td><td>Home→Office</td><td>U Hla</td><td>Ma Su</td><td>1,500</td><td><span class="pill ok">delivered</span></td></tr>
+          <tr><td>1040</td><td>Shop→Jetty</td><td>Ko Zaw</td><td>—</td><td>2,500</td><td><span class="pill pend">searching</span></td></tr>
+          <tr><td>1039</td><td>Market→School</td><td>Ma Nu</td><td>Ko Win</td><td>1,800</td><td><span class="pill ok">completed</span></td></tr>
+          <tr><td>1038</td><td>Port→Home</td><td>U Soe</td><td>Ko Win</td><td>2,200</td><td><span class="pill" style="background:#fde8e8;color:var(--danger);">cancelled</span></td></tr>
+        </table></div>
+      </div></div><div class="label">A3 · Orders (list + filters)</div></div>
+
+    <!-- A4 Order detail -->
+    <div><div class="desktop">
+      <div class="d-top"><span class="d-dot" style="background:#ff5f57"></span><span class="d-dot" style="background:#febc2e"></span><span class="d-dot" style="background:#28c840"></span><span>admin.daweideli.com — Order #1042</span></div>
+      <div class="d-body"><div class="d-side"><div class="brand">DaweiDeli</div><div class="mi">📊 Dashboard</div><div class="mi">🗺 Dispatch</div><div class="mi on">📋 Orders</div><div class="mi">🏍 Drivers</div><div class="mi">🪪 Approvals</div><div class="mi">👤 Customers</div><div class="mi">⚠️ Disputes</div><div class="mi">💲 Pricing</div><div class="mi">💵 Payouts</div><div class="mi">🎟 Promotions</div><div class="mi">📈 Reports</div><div class="mi">📢 Announce</div><div class="mi">⚙️ Settings</div></div>
+        <div class="d-main" style="display:flex;gap:10px;">
+          <div style="flex:1;"><div class="card" style="font-size:12px;"><b>Order #1042</b> <span class="pill new">in transit</span><div class="row"><span>A</span><span>Myoma Market</span></div><div class="row"><span>B</span><span>Dawei Hospital</span></div><div class="row"><span>Fee</span><b>2,000 Ks (cash)</b></div><div class="row"><span>Customer</span><span>Ma Thanda · 📞</span></div><div class="row"><span>Driver</span><span>Ko Aung · 📞</span></div></div>
+            <div class="card" style="font-size:11px;"><b>Timeline</b><div style="margin-top:4px;color:var(--muted);">10:02 created · 10:03 matched · 10:09 picked up 📷 · 10:14 in transit</div></div></div>
+          <div style="width:140px;font-size:11px;"><button class="btn-sm ghost" style="width:100%;margin-bottom:6px;">Reassign driver</button><button class="btn-sm ghost" style="width:100%;margin-bottom:6px;">Contact</button><button class="btn-sm red" style="width:100%;">Cancel order</button></div>
+        </div>
+      </div></div><div class="label">A4 · Order detail (timeline, proofs, actions)</div></div>
+
+    <!-- A5 Drivers -->
+    <div><div class="desktop">
+      <div class="d-top"><span class="d-dot" style="background:#ff5f57"></span><span class="d-dot" style="background:#febc2e"></span><span class="d-dot" style="background:#28c840"></span><span>admin.daweideli.com — Drivers</span></div>
+      <div class="d-body"><div class="d-side"><div class="brand">DaweiDeli</div><div class="mi">📊 Dashboard</div><div class="mi">🗺 Dispatch</div><div class="mi">📋 Orders</div><div class="mi on">🏍 Drivers</div><div class="mi">🪪 Approvals</div><div class="mi">👤 Customers</div><div class="mi">⚠️ Disputes</div><div class="mi">💲 Pricing</div><div class="mi">💵 Payouts</div><div class="mi">🎟 Promotions</div><div class="mi">📈 Reports</div><div class="mi">📢 Announce</div><div class="mi">⚙️ Settings</div></div>
+        <div class="d-main">
+          <div class="filters"><span class="f on">All</span><span class="f">Online</span><span class="f">Offline</span><span class="f">Suspended</span></div>
+          <table><tr><th>Driver</th><th>Plate</th><th>⭐</th><th>Jobs</th><th>Status</th><th></th></tr>
+          <tr><td>Ko Aung</td><td>1A/2345</td><td>4.8</td><td>612</td><td><span class="pill ok">online</span></td><td><button class="btn-sm red">Suspend</button></td></tr>
+          <tr><td>Ma Su</td><td>2B/9981</td><td>4.6</td><td>301</td><td><span class="pill ok">online</span></td><td><button class="btn-sm red">Suspend</button></td></tr>
+          <tr><td>Ko Win</td><td>1C/4420</td><td>4.9</td><td>788</td><td><span class="pill" style="background:#eef3f3;color:var(--muted)">offline</span></td><td><button class="btn-sm red">Suspend</button></td></tr>
+        </table></div>
+      </div></div><div class="label">A5 · Drivers (list + suspend)</div></div>
+
+    <!-- A6 Approvals -->
+    <div><div class="desktop">
+      <div class="d-top"><span class="d-dot" style="background:#ff5f57"></span><span class="d-dot" style="background:#febc2e"></span><span class="d-dot" style="background:#28c840"></span><span>admin.daweideli.com — Approvals</span></div>
+      <div class="d-body"><div class="d-side"><div class="brand">DaweiDeli</div><div class="mi">📊 Dashboard</div><div class="mi">🗺 Dispatch</div><div class="mi">📋 Orders</div><div class="mi">🏍 Drivers</div><div class="mi on">🪪 Approvals</div><div class="mi">👤 Customers</div><div class="mi">⚠️ Disputes</div><div class="mi">💲 Pricing</div><div class="mi">💵 Payouts</div><div class="mi">🎟 Promotions</div><div class="mi">📈 Reports</div><div class="mi">📢 Announce</div><div class="mi">⚙️ Settings</div></div>
+        <div class="d-main"><div style="font-size:11px;color:var(--muted);margin-bottom:6px;">3 drivers pending KYC</div><div class="card"><div style="display:flex;gap:10px;"><div class="uploadbox" style="width:80px;margin:0;">🪪 NRC</div><div class="uploadbox" style="width:80px;margin:0;">🤳 Selfie</div><div style="flex:1;font-size:12px;"><b>Ko Myat</b><br><span style="color:var(--muted);">1A/7788 · Motorbike · +95 9 7…</span><br><br><button class="btn-sm" style="margin-right:6px;">Approve</button><button class="btn-sm red">Reject</button></div></div></div></div>
+      </div></div><div class="label">A6 · Driver approval (KYC)</div></div>
+
+    <!-- A7 Customers -->
+    <div><div class="desktop">
+      <div class="d-top"><span class="d-dot" style="background:#ff5f57"></span><span class="d-dot" style="background:#febc2e"></span><span class="d-dot" style="background:#28c840"></span><span>admin.daweideli.com — Customers</span></div>
+      <div class="d-body"><div class="d-side"><div class="brand">DaweiDeli</div><div class="mi">📊 Dashboard</div><div class="mi">🗺 Dispatch</div><div class="mi">📋 Orders</div><div class="mi">🏍 Drivers</div><div class="mi">🪪 Approvals</div><div class="mi on">👤 Customers</div><div class="mi">⚠️ Disputes</div><div class="mi">💲 Pricing</div><div class="mi">💵 Payouts</div><div class="mi">🎟 Promotions</div><div class="mi">📈 Reports</div><div class="mi">📢 Announce</div><div class="mi">⚙️ Settings</div></div>
+        <div class="d-main"><div class="filters"><span class="f">🔎 Search name / phone</span></div>
+          <table><tr><th>Customer</th><th>Phone</th><th>Orders</th><th>Last</th><th></th></tr>
+          <tr><td>Ma Thanda</td><td>+95 9 123…</td><td>24</td><td>today</td><td><button class="btn-sm red">Block</button></td></tr>
+          <tr><td>U Hla</td><td>+95 9 456…</td><td>9</td><td>2 Dec</td><td><button class="btn-sm red">Block</button></td></tr>
+          <tr><td>Ko Zaw</td><td>+95 9 789…</td><td>3</td><td>today</td><td><button class="btn-sm red">Block</button></td></tr>
+        </table></div>
+      </div></div><div class="label">A7 · Customers</div></div>
+
+    <!-- A8 Disputes -->
+    <div><div class="desktop">
+      <div class="d-top"><span class="d-dot" style="background:#ff5f57"></span><span class="d-dot" style="background:#febc2e"></span><span class="d-dot" style="background:#28c840"></span><span>admin.daweideli.com — Disputes</span></div>
+      <div class="d-body"><div class="d-side"><div class="brand">DaweiDeli</div><div class="mi">📊 Dashboard</div><div class="mi">🗺 Dispatch</div><div class="mi">📋 Orders</div><div class="mi">🏍 Drivers</div><div class="mi">🪪 Approvals</div><div class="mi">👤 Customers</div><div class="mi on">⚠️ Disputes</div><div class="mi">💲 Pricing</div><div class="mi">💵 Payouts</div><div class="mi">🎟 Promotions</div><div class="mi">📈 Reports</div><div class="mi">📢 Announce</div><div class="mi">⚙️ Settings</div></div>
+        <div class="d-main"><table><tr><th>#</th><th>Order</th><th>Issue</th><th>Status</th><th></th></tr>
+          <tr><td>D-21</td><td>#1038</td><td>Receiver absent</td><td><span class="pill pend">open</span></td><td><button class="btn-sm">Resolve</button></td></tr>
+          <tr><td>D-20</td><td>#1021</td><td>Item damaged</td><td><span class="pill pend">open</span></td><td><button class="btn-sm">Resolve</button></td></tr>
+          <tr><td>D-19</td><td>#1004</td><td>Fee not paid</td><td><span class="pill ok">resolved</span></td><td>—</td></tr>
+        </table><div style="font-size:11px;color:var(--muted);margin-top:8px;">Open a dispute to view both proof photos + full status timeline.</div></div>
+      </div></div><div class="label">A8 · Disputes & support</div></div>
+
+    <!-- A9 Pricing & zones -->
+    <div><div class="desktop">
+      <div class="d-top"><span class="d-dot" style="background:#ff5f57"></span><span class="d-dot" style="background:#febc2e"></span><span class="d-dot" style="background:#28c840"></span><span>admin.daweideli.com — Pricing & zones</span></div>
+      <div class="d-body"><div class="d-side"><div class="brand">DaweiDeli</div><div class="mi">📊 Dashboard</div><div class="mi">🗺 Dispatch</div><div class="mi">📋 Orders</div><div class="mi">🏍 Drivers</div><div class="mi">🪪 Approvals</div><div class="mi">👤 Customers</div><div class="mi">⚠️ Disputes</div><div class="mi on">💲 Pricing</div><div class="mi">💵 Payouts</div><div class="mi">🎟 Promotions</div><div class="mi">📈 Reports</div><div class="mi">📢 Announce</div><div class="mi">⚙️ Settings</div></div>
+        <div class="d-main"><div class="card"><b style="font-size:13px;">Dawei zone</b>
+          <div class="row"><span>Base fare</span><b>1,000 Ks</b></div><div class="row"><span>Base distance</span><b>1 km</b></div>
+          <div class="row"><span>Per km</span><b>300 Ks</b></div><div class="row"><span>Min / Max fee</span><b>1,000 / 8,000 Ks</b></div>
+          <div class="row"><span>Surge window & rate</span><b>7-9a,5-7p · 1.3×</b></div><div class="row"><span>Commission</span><b>15%</b></div>
+          <div class="row"><span>Service area</span><b>Dawei city polygon ✎</b></div>
+          <button class="btn teal" style="width:auto;padding:8px 22px;">Save</button></div>
+        </div>
+      </div></div><div class="label">A9 · Pricing & zones</div></div>
+
+    <!-- A10 Payouts -->
+    <div><div class="desktop">
+      <div class="d-top"><span class="d-dot" style="background:#ff5f57"></span><span class="d-dot" style="background:#febc2e"></span><span class="d-dot" style="background:#28c840"></span><span>admin.daweideli.com — Payouts</span></div>
+      <div class="d-body"><div class="d-side"><div class="brand">DaweiDeli</div><div class="mi">📊 Dashboard</div><div class="mi">🗺 Dispatch</div><div class="mi">📋 Orders</div><div class="mi">🏍 Drivers</div><div class="mi">🪪 Approvals</div><div class="mi">👤 Customers</div><div class="mi">⚠️ Disputes</div><div class="mi">💲 Pricing</div><div class="mi on">💵 Payouts</div><div class="mi">🎟 Promotions</div><div class="mi">📈 Reports</div><div class="mi">📢 Announce</div><div class="mi">⚙️ Settings</div></div>
+        <div class="d-main"><div style="font-size:11px;color:var(--muted);margin-bottom:6px;">Commission owed by drivers (15% of cash-paid fees)</div><table><tr><th>Driver</th><th>Cash jobs</th><th>Owed</th><th></th></tr>
+          <tr><td>Ko Aung</td><td>69</td><td>20,700 Ks</td><td><button class="btn-sm">Mark settled</button></td></tr>
+          <tr><td>Ma Su</td><td>31</td><td>9,450 Ks</td><td><button class="btn-sm">Mark settled</button></td></tr>
+          <tr><td>Ko Win</td><td>12</td><td>0 Ks</td><td><span class="pill ok">settled</span></td></tr>
+        </table></div>
+      </div></div><div class="label">A10 · Payouts / commission</div></div>
+
+    <!-- A11 Promotions -->
+    <div><div class="desktop">
+      <div class="d-top"><span class="d-dot" style="background:#ff5f57"></span><span class="d-dot" style="background:#febc2e"></span><span class="d-dot" style="background:#28c840"></span><span>admin.daweideli.com — Promotions</span></div>
+      <div class="d-body"><div class="d-side"><div class="brand">DaweiDeli</div><div class="mi">📊 Dashboard</div><div class="mi">🗺 Dispatch</div><div class="mi">📋 Orders</div><div class="mi">🏍 Drivers</div><div class="mi">🪪 Approvals</div><div class="mi">👤 Customers</div><div class="mi">⚠️ Disputes</div><div class="mi">💲 Pricing</div><div class="mi">💵 Payouts</div><div class="mi on">🎟 Promotions</div><div class="mi">📈 Reports</div><div class="mi">📢 Announce</div><div class="mi">⚙️ Settings</div></div>
+        <div class="d-main"><button class="btn-sm" style="margin-bottom:8px;">+ New promo code</button><table><tr><th>Code</th><th>Discount</th><th>Used</th><th>Status</th></tr>
+          <tr><td>DAWEI50</td><td>50% off fee</td><td>120/500</td><td><span class="pill ok">active</span></td></tr>
+          <tr><td>NEWUSER</td><td>1,000 Ks off</td><td>88</td><td><span class="pill ok">active</span></td></tr>
+          <tr><td>OPENING</td><td>Free delivery</td><td>500/500</td><td><span class="pill pend">ended</span></td></tr>
+        </table></div>
+      </div></div><div class="label">A11 · Promotions</div></div>
+
+    <!-- A12 Reports -->
+    <div><div class="desktop">
+      <div class="d-top"><span class="d-dot" style="background:#ff5f57"></span><span class="d-dot" style="background:#febc2e"></span><span class="d-dot" style="background:#28c840"></span><span>admin.daweideli.com — Reports</span></div>
+      <div class="d-body"><div class="d-side"><div class="brand">DaweiDeli</div><div class="mi">📊 Dashboard</div><div class="mi">🗺 Dispatch</div><div class="mi">📋 Orders</div><div class="mi">🏍 Drivers</div><div class="mi">🪪 Approvals</div><div class="mi">👤 Customers</div><div class="mi">⚠️ Disputes</div><div class="mi">💲 Pricing</div><div class="mi">💵 Payouts</div><div class="mi">🎟 Promotions</div><div class="mi on">📈 Reports</div><div class="mi">📢 Announce</div><div class="mi">⚙️ Settings</div></div>
+        <div class="d-main"><div class="filters"><span class="f on">This week</span><span class="f">Month</span><span class="f">Custom</span><span class="f">⬇ Export CSV</span></div>
+          <div class="kpi"><div class="k"><div class="v">1,284</div><div class="l">Deliveries</div></div><div class="k"><div class="v">2.3M</div><div class="l">Fees (Ks)</div></div><div class="k"><div class="v">94%</div><div class="l">Completion</div></div></div>
+          <div class="card"><b style="font-size:12px;">Revenue by day</b><div class="bars"><span style="height:50%"></span><span style="height:60%"></span><span style="height:45%"></span><span style="height:75%"></span><span style="height:70%"></span><span style="height:95%"></span><span style="height:85%"></span></div></div>
+        </div>
+      </div></div><div class="label">A12 · Reports & analytics</div></div>
+
+    <!-- A13 Announcements -->
+    <div><div class="desktop">
+      <div class="d-top"><span class="d-dot" style="background:#ff5f57"></span><span class="d-dot" style="background:#febc2e"></span><span class="d-dot" style="background:#28c840"></span><span>admin.daweideli.com — Announcements</span></div>
+      <div class="d-body"><div class="d-side"><div class="brand">DaweiDeli</div><div class="mi">📊 Dashboard</div><div class="mi">🗺 Dispatch</div><div class="mi">📋 Orders</div><div class="mi">🏍 Drivers</div><div class="mi">🪪 Approvals</div><div class="mi">👤 Customers</div><div class="mi">⚠️ Disputes</div><div class="mi">💲 Pricing</div><div class="mi">💵 Payouts</div><div class="mi">🎟 Promotions</div><div class="mi">📈 Reports</div><div class="mi on">📢 Announce</div><div class="mi">⚙️ Settings</div></div>
+        <div class="d-main"><div class="card"><b style="font-size:12px;">Send push notification</b>
+          <div class="inp" style="font-size:12px;">Audience — All customers ▾</div>
+          <div class="inp" style="font-size:12px;height:60px;">Message… e.g. "Free delivery this weekend!"</div>
+          <button class="btn-sm">Send</button></div>
+          <div class="card" style="font-size:11px;"><b>Recent</b><div style="color:var(--muted);margin-top:4px;">6 Dec · "Rainy day — allow extra time" → drivers<br>1 Dec · "Opening promo!" → all</div></div>
+        </div>
+      </div></div><div class="label">A13 · Announcements / push</div></div>
+
+    <!-- A14 Settings -->
+    <div><div class="desktop">
+      <div class="d-top"><span class="d-dot" style="background:#ff5f57"></span><span class="d-dot" style="background:#febc2e"></span><span class="d-dot" style="background:#28c840"></span><span>admin.daweideli.com — Settings</span></div>
+      <div class="d-body"><div class="d-side"><div class="brand">DaweiDeli</div><div class="mi">📊 Dashboard</div><div class="mi">🗺 Dispatch</div><div class="mi">📋 Orders</div><div class="mi">🏍 Drivers</div><div class="mi">🪪 Approvals</div><div class="mi">👤 Customers</div><div class="mi">⚠️ Disputes</div><div class="mi">💲 Pricing</div><div class="mi">💵 Payouts</div><div class="mi">🎟 Promotions</div><div class="mi">📈 Reports</div><div class="mi">📢 Announce</div><div class="mi on">⚙️ Settings</div></div>
+        <div class="d-main"><div class="card" style="font-size:12px;"><b>Staff & roles</b><button class="btn-sm" style="float:right;">+ Invite</button><table style="margin-top:8px;"><tr><th>Name</th><th>Role</th><th></th></tr>
+          <tr><td>Admin</td><td>Owner</td><td>—</td></tr>
+          <tr><td>Ma Nilar</td><td>Dispatcher</td><td><button class="btn-sm ghost">Edit</button></td></tr>
+          <tr><td>Ko Thu</td><td>Support</td><td><button class="btn-sm ghost">Edit</button></td></tr>
+        </table></div>
+        <div class="card" style="font-size:12px;"><b>App settings</b><div class="row"><span>Search timeout</span><b>2 min</b></div><div class="row"><span>Job offer window</span><b>15 s</b></div><div class="row"><span>Languages</span><b>MM · EN</b></div></div>
+        </div>
+      </div></div><div class="label">A14 · Settings (staff & roles)</div></div>
+
+  </div>
+
+  <!-- ===================== STATES & EDGE CASES ===================== -->
+  <div class="col-title" id="states">States, errors & edge cases — 17 screens</div>
+  <div class="col-note">The "unhappy paths" that make the app business-ready</div>
+  <div class="wrap">
+
+    <!-- S1 Location permission -->
+    <div><div class="phone"><div class="map"><div class="sea"></div>
+      <div class="sysprompt"><div class="box"><div style="font-size:34px;">📍</div><b>Allow location?</b><div class="bignote" style="margin:6px 0 14px;">DaweiDeli needs your location to set pickup and find nearby drivers.</div><button class="btn teal">Allow while using app</button><button class="btn ghost">Only this time</button><button class="btn grey">Don't allow</button></div></div>
+    </div></div><div class="label">S1 · Location permission</div></div>
+
+    <!-- S2 Permission denied -->
+    <div><div class="phone"><div class="screen" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:#fff;">
+      <div style="font-size:52px;">🚫</div><b>Location is off</b>
+      <div class="bignote">We can't set your pickup without location. Turn it on in Settings.</div>
+      <div style="width:75%;"><button class="btn teal">Open Settings</button><button class="btn ghost">Enter address manually</button></div>
+    </div></div><div class="label">S2 · Permission denied</div></div>
+
+    <!-- S3 No driver found -->
+    <div><div class="phone"><div class="map"><div class="sea"></div></div>
+      <div class="sheet"><div class="grab"></div>
+        <div class="center" style="font-size:40px;">😕</div>
+        <div class="center" style="font-weight:700;font-size:16px;margin-top:4px;">No driver available</div>
+        <div class="bignote" style="margin:4px 0 12px;">All riders are busy right now. Try again in a moment.</div>
+        <button class="btn teal mm">ထပ်ရှာမည် · Try again</button>
+        <button class="btn ghost">Cancel request</button>
+      </div></div><div class="label">S3 · No driver found</div></div>
+
+    <!-- S4 Cancel reason -->
+    <div><div class="phone"><div class="screen"><div class="appbar">← Cancel delivery</div><div class="pad">
+      <div style="font-weight:700;margin-bottom:4px;">Why are you cancelling?</div>
+      <div class="reason sel">⏱ Driver taking too long <span style="margin-left:auto;">●</span></div>
+      <div class="reason">📍 Wrong pickup/drop-off</div>
+      <div class="reason">🔁 Booked by mistake</div>
+      <div class="reason">💬 Other</div>
+      <div class="bignote" style="text-align:left;margin:10px 2px;">A small fee may apply if the driver is already on the way.</div>
+      <button class="btn" style="background:var(--danger);">Cancel delivery</button>
+    </div></div></div><div class="label">S4 · Cancel — reason</div></div>
+
+    <!-- S5 Cancelled confirmation -->
+    <div><div class="phone"><div class="screen" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:#fff;">
+      <div style="font-size:52px;">✖️</div><b>Delivery cancelled</b>
+      <div class="bignote">No charge this time. You can book again anytime.</div>
+      <div style="width:75%;"><button class="btn teal mm">ပြန်စမည် · Book again</button></div>
+    </div></div><div class="label">S5 · Cancelled confirmation</div></div>
+
+    <!-- S6 Offline -->
+    <div><div class="phone"><div class="screen" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:#fff;">
+      <div style="font-size:52px;">📡</div><b>No internet connection</b>
+      <div class="bignote">Check your mobile data or Wi-Fi and try again.</div>
+      <div style="width:70%;"><button class="btn teal">Retry</button></div>
+      <div class="toast">⚠️ You're offline — reconnecting…</div>
+    </div></div><div class="label">S6 · Offline / no internet</div></div>
+
+    <!-- S7 Empty history -->
+    <div><div class="phone"><div class="screen"><div class="appbar">← Order history</div>
+      <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:80%;gap:10px;">
+        <div style="font-size:52px;">📦</div><b>No deliveries yet</b>
+        <div class="bignote">Your past deliveries will show up here.</div>
+        <div style="width:70%;"><button class="btn teal mm">ပထမဆုံး ပို့မည် · Make your first delivery</button></div>
+      </div>
+    </div></div><div class="label">S7 · Empty history (first-time)</div></div>
+
+    <!-- S8 Loading skeleton -->
+    <div><div class="phone"><div class="map"><div class="sea"></div>
+      <div class="pin a" style="left:70px;top:90px;">A</div><div class="pin b" style="left:220px;top:200px;">B</div></div>
+      <div class="sheet"><div class="grab"></div>
+        <div class="skel lg"></div>
+        <div class="skel w60"></div>
+        <div class="skel w40"></div>
+        <div class="skel lg" style="margin-top:14px;"></div>
+        <div class="center" style="color:var(--muted);font-size:12px;margin-top:8px;">Calculating fare…</div>
+      </div></div><div class="label">S8 · Loading skeleton</div></div>
+
+    <!-- S9 Payment error toast -->
+    <div><div class="phone"><div class="screen"><div class="appbar">← Pay delivery fee</div><div class="pad">
+      <div class="card"><div class="row"><span>Delivery fee</span><b>2,000 Ks</b></div><div class="row"><span>Pay with</span><span>KBZPay</span></div></div>
+      <button class="btn teal">Retry payment</button>
+      <button class="btn ghost">Pay cash instead</button>
+      <div class="toast err">❌ Payment failed — please try again</div>
+    </div></div></div><div class="label">S9 · Payment error</div></div>
+
+    <!-- S10 Notifications -->
+    <div><div class="phone"><div class="screen"><div class="appbar">← Notifications</div><div class="pad">
+      <div class="card"><b style="font-size:13px;">🏍 Driver on the way</b><div style="color:var(--muted);font-size:12px;">Ko Aung is 4 min from pickup · now</div></div>
+      <div class="card"><b style="font-size:13px;">✅ Delivered</b><div style="color:var(--muted);font-size:12px;">Order #1041 delivered · 2h ago</div></div>
+      <div class="card"><b style="font-size:13px;">🎟 DAWEI50</b><div style="color:var(--muted);font-size:12px;">50% off your next delivery · 1d ago</div></div>
+    </div></div></div><div class="label">S10 · Notifications / inbox</div></div>
+
+    <!-- S11 Surge price -->
+    <div><div class="phone"><div class="map"><div class="sea"></div>
+      <div class="pin a" style="left:70px;top:90px;">A</div><div class="pin b" style="left:220px;top:200px;">B</div>
+      <div class="route" style="left:70px;top:90px;width:185px;transform:rotate(36deg);"></div></div>
+      <div class="sheet"><div class="grab"></div>
+        <div class="surge">⚡ Busy time — fares are 1.3× higher right now</div>
+        <div class="vehicle"><span class="big">🏍</span><div><div class="n">Motorbike</div><div class="s">~12 min · up to 10kg</div></div><div class="p">2,600 Ks</div></div>
+        <div class="row"><span>💵 Pay fee with</span><span><b>Cash / KBZPay ▾</b></span></div>
+        <div class="row"><span>Delivery fee (1.3× surge)</span><span>2,600 Ks</span></div>
+        <div class="row total"><span>Total</span><span>2,600 Ks</span></div>
+        <button class="btn mm">ကား ရှာမည် · Find a driver</button>
+      </div></div><div class="label">S11 · Surge pricing</div></div>
+
+    <!-- S12 Tip picker -->
+    <div><div class="phone"><div class="screen" style="background:#fff;"><div class="appbar">Add a tip?</div><div class="pad">
+      <div class="center" style="margin:6px 0;">Say thanks to <b>Ko Aung</b> ⭐4.8</div>
+      <div class="tip"><div class="t">500</div><div class="t sel">1,000</div><div class="t">2,000</div></div>
+      <div class="inp center">Custom amount</div>
+      <button class="btn teal mm">ထည့်မည် · Add tip</button>
+      <button class="btn ghost">No thanks</button>
+      <div class="bignote" style="margin-top:8px;">100% of tips go to your rider.</div>
+    </div></div></div><div class="label">S12 · Tip picker</div></div>
+
+    <!-- S13 KYC rejected -->
+    <div><div class="phone"><div class="screen" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:#fff;">
+      <div style="font-size:52px;">⚠️</div><b>Application needs changes</b>
+      <span class="pill" style="background:#fde8e8;color:var(--danger);">REJECTED</span>
+      <div class="bignote">Your NRC photo was blurry. Please retake it clearly and resubmit.</div>
+      <div style="width:75%;"><button class="btn teal mm">ပြန်တင်မည် · Resubmit documents</button></div>
+    </div></div><div class="label">S13 · Driver KYC rejected</div></div>
+
+    <!-- S14 Driver idle / no jobs -->
+    <div><div class="phone"><div class="map" style="display:flex;"><div class="sea"></div>
+      <div class="earn">Today 24,000 Ks</div>
+      <div class="online mm">🟢<br>ONLINE<br><span style="font-size:13px;font-weight:500;">အွန်လိုင်း</span></div></div>
+      <div class="sheet"><div class="grab"></div>
+        <div class="center" style="font-size:30px;">🔎</div>
+        <div class="center" style="font-weight:700;">Waiting for jobs…</div>
+        <div class="bignote" style="margin-top:4px;">Stay near the market area — more requests there now.</div>
+      </div></div><div class="label">S14 · Driver idle (no jobs)</div></div>
+
+    <!-- S15 Driver report problem -->
+    <div><div class="phone"><div class="screen"><div class="appbar">← Report a problem</div><div class="pad">
+      <div style="font-weight:700;margin-bottom:4px;">What went wrong?</div>
+      <div class="reason">📞 Can't reach the customer</div>
+      <div class="reason sel">🚪 Nobody at drop-off <span style="margin-left:auto;">●</span></div>
+      <div class="reason">📦 Item not ready at pickup</div>
+      <div class="reason">💬 Other</div>
+      <button class="btn" style="background:var(--danger);">Report & cancel job</button>
+      <button class="btn ghost">📞 Call support</button>
+    </div></div></div><div class="label">S15 · Driver report / cancel</div></div>
+
+    <!-- S16 Driver settle commission -->
+    <div><div class="phone"><div class="screen"><div class="appbar">← Settle commission</div><div class="pad">
+      <div class="card center"><div style="color:var(--muted);font-size:12px;">You owe the platform</div><div class="big-amt">20,700 Ks</div></div>
+      <div style="font-weight:700;margin-top:4px;">Pay via KBZPay, then upload the screenshot</div>
+      <div class="uploadbox">📷 Upload payment proof</div>
+      <button class="btn teal mm">တင်မည် · Submit for review</button>
+      <div class="bignote" style="margin-top:6px;">Admin confirms within 24h.</div>
+    </div></div></div><div class="label">S16 · Driver settle commission</div></div>
+
+    <!-- S17 Admin login -->
+    <div><div class="desktop">
+      <div class="d-top"><span class="d-dot" style="background:#ff5f57"></span><span class="d-dot" style="background:#febc2e"></span><span class="d-dot" style="background:#28c840"></span><span>admin.daweideli.com — Sign in</span></div>
+      <div class="d-body" style="height:300px;display:flex;align-items:center;justify-content:center;background:var(--bg);">
+        <div class="card" style="width:280px;text-align:center;"><div class="logo" style="font-size:20px;margin-bottom:10px;">DaweiDeli Admin</div>
+          <div class="inp" style="text-align:left;">Email</div>
+          <div class="inp" style="text-align:left;">Password</div>
+          <button class="btn teal" style="margin-top:6px;">Sign in</button>
+          <div style="color:var(--muted);font-size:11px;margin-top:8px;">Staff access only · 2FA required</div>
+        </div>
+      </div></div><div class="label">S17 · Admin login</div></div>
+
+  </div>
+</body>
+</html>
