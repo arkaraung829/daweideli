@@ -46,3 +46,15 @@ th{background:#eef3fb;color:var(--muted);}
 footer{background:var(--primary-dark);color:#cfe0f5;padding:40px 0;text-align:center;font-size:14px;}
 footer a{color:#fff;}
 .note{background:#fffbe6;border:1px solid #ffe08a;border-radius:10px;padding:12px 14px;font-size:14px;color:#6b5600;margin-top:14px;}
+@media print{
+  @page{margin:14mm;}
+  header{position:static;box-shadow:none;}
+  nav .cta,nav .lang{display:none;}
+  body{background:#fff;}
+  .hero{padding:40px 0;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  .card,th,.pill,.note,.hero,.kpi .v,footer,.timeline .step::before{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  section{padding:26px 0;break-inside:avoid;}
+  .grid{break-inside:avoid;}
+  a{text-decoration:none;}
+  .hero .btns{display:none;}
+}
