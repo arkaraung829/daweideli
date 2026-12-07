@@ -22,3 +22,7 @@ flutter_app/env.json
 flutter_app/run.sh
 admin-dashboard/.env.local
 admin-dashboard/.next/
+
+# firebase app configs (regenerate via firebase apps:sdkconfig)
+flutter_app/android/app/google-services.json
+flutter_app/ios/Runner/GoogleService-Info.plist

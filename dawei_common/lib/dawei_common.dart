@@ -9,4 +9,5 @@ export 'models/user_profile.dart';
 export 'models/driver.dart';
 export 'models/delivery_order.dart';
 export 'services/supabase_service.dart';
+export 'services/notification_service.dart';
 export 'providers/auth_provider.dart';

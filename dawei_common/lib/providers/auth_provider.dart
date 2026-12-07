@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 
 import '../models/user_profile.dart';
+import '../services/notification_service.dart';
 import '../services/supabase_service.dart';
 
 enum AuthStatus { unknown, signedOut, needsPhone, ready }
@@ -33,6 +34,7 @@ class AuthProvider extends ChangeNotifier {
       _set(AuthStatus.needsPhone, p);
     } else {
       _set(AuthStatus.ready, p);
+      NotificationService.instance.init(); // register FCM token (fire-and-forget)
     }
   }
 

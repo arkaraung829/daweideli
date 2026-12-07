@@ -45,6 +45,12 @@ class SupabaseService {
     return row == null ? null : UserProfile.fromJson(row);
   }
 
+  Future<void> saveFcmToken(String token) async {
+    final uid = currentUser?.id;
+    if (uid == null) return;
+    await _c.from('profiles').update({'fcm_token': token}).eq('id', uid);
+  }
+
   Future<void> savePhone(String phone) async {
     await _c.from('profiles').update({'phone': phone}).eq('id', currentUser!.id);
   }

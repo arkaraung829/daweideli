@@ -1,4 +1,5 @@
 import 'package:dawei_common/dawei_common.dart';
+import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -9,6 +10,13 @@ import 'theme.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+
+  // Firebase (push). Guarded: missing config (e.g. iOS without APNs) won't crash.
+  try {
+    await Firebase.initializeApp();
+  } catch (e) {
+    debugPrint('Firebase init skipped: $e');
+  }
 
   if (AppConfig.isConfigured) {
     await SupabaseService.init();
