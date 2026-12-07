@@ -7,6 +7,7 @@ import 'booking/booking_controller.dart';
 import 'driver/driver_controller.dart';
 import 'router.dart';
 import 'theme.dart';
+import 'widgets/offline_banner.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -48,6 +49,8 @@ class DaweiDeliApp extends StatelessWidget {
             debugShowCheckedModeBanner: false,
             theme: buildTheme(),
             routerConfig: router,
+            builder: (context, child) =>
+                OfflineBanner(child: child ?? const SizedBox.shrink()),
           );
         },
       ),

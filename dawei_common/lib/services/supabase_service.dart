@@ -139,6 +139,32 @@ class SupabaseService {
         'last_seen': DateTime.now().toUtc().toIso8601String(),
       }).eq('id', currentUser!.id);
 
+  /// Live earnings summary for the current driver (today/week + commission).
+  Future<Map<String, int>> driverEarnings() async {
+    final uid = currentUser!.id;
+    final rows = await _c
+        .from('orders')
+        .select('delivery_fee, created_at')
+        .eq('driver_id', uid)
+        .inFilter('status', ['delivered', 'completed']);
+    final now = DateTime.now();
+    final startOfDay = DateTime(now.year, now.month, now.day);
+    final weekAgo = now.subtract(const Duration(days: 7));
+    int todayFees = 0, weekFees = 0, todayJobs = 0, weekJobs = 0;
+    for (final r in rows) {
+      final fee = (r['delivery_fee'] as num).toInt();
+      final at = DateTime.parse(r['created_at'] as String).toLocal();
+      if (at.isAfter(startOfDay)) { todayFees += fee; todayJobs++; }
+      if (at.isAfter(weekAgo)) { weekFees += fee; weekJobs++; }
+    }
+    final d = await myDriver();
+    return {
+      'todayFees': todayFees, 'todayJobs': todayJobs,
+      'weekFees': weekFees, 'weekJobs': weekJobs,
+      'commissionOwed': d?.commissionOwed ?? 0,
+    };
+  }
+
   Future<void> acceptOrder(int orderId) =>
       _c.rpc('accept_order', params: {'p_order_id': orderId});
 

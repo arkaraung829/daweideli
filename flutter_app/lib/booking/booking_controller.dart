@@ -4,8 +4,8 @@ import 'package:dawei_common/dawei_common.dart';
 import 'package:flutter/foundation.dart';
 
 /// Drives the customer booking flow: hold A/B, preview the fare, create the
-/// order, and expose live status. Works live (Supabase) or in preview mode
-/// (local fare calc + a simulated order lifecycle) so the UI runs without keys.
+/// order, expose live status, handle no-driver timeout and cancellation.
+/// Works live (Supabase) or in preview mode (simulated lifecycle).
 class BookingController extends ChangeNotifier {
   final _svc = SupabaseService.instance;
 
@@ -14,7 +14,12 @@ class BookingController extends ChangeNotifier {
   String? itemNote;
 
   DeliveryOrder? order;
+  bool noDriver = false;
+  bool finding = false;
+
   Timer? _sim;
+  Timer? _timeout;
+  StreamSubscription? _orderSub;
 
   bool get ready => pickup != null && dropoff != null;
 
@@ -37,17 +42,53 @@ class BookingController extends ChangeNotifier {
   /// Create the order and begin searching for a driver.
   Future<void> findDriver() async {
     if (!ready) return;
+    noDriver = false;
+    finding = true;
+    notifyListeners();
     if (AppConfig.isConfigured) {
       order = await _svc.createOrder(
           pickup: pickup!, dropoff: dropoff!, itemNote: itemNote);
+      finding = false;
       notifyListeners();
-      _svc.watchOrder(order!.id).listen((o) {
+      _orderSub = _svc.watchOrder(order!.id).listen((o) {
         order = o;
+        if (o.status != OrderStatus.searching) _timeout?.cancel();
         notifyListeners();
       });
+      _startTimeout();
     } else {
+      finding = false;
       _simulate();
     }
+  }
+
+  void _startTimeout() {
+    _timeout?.cancel();
+    _timeout = Timer(const Duration(seconds: AppConfig.searchTimeoutSeconds), () {
+      if (order?.status == OrderStatus.searching) {
+        noDriver = true;
+        notifyListeners();
+      }
+    });
+  }
+
+  /// Cancel the current order with a reason, then clear state.
+  Future<void> cancel(String reason) async {
+    try {
+      if (AppConfig.isConfigured && order != null && order!.isActive) {
+        await _svc.cancelOrder(order!.id, reason);
+      }
+    } catch (e) {
+      debugPrint('cancel failed: $e');
+    }
+    reset();
+  }
+
+  /// Retry after a no-driver timeout.
+  Future<void> retry() async {
+    _orderSub?.cancel();
+    order = null;
+    await findDriver();
   }
 
   /// Preview-mode: fabricate an order and walk it through the lifecycle.
@@ -106,15 +147,21 @@ class BookingController extends ChangeNotifier {
 
   void reset() {
     _sim?.cancel();
+    _timeout?.cancel();
+    _orderSub?.cancel();
     pickup = dropoff = null;
     itemNote = null;
     order = null;
+    noDriver = false;
+    finding = false;
     notifyListeners();
   }
 
   @override
   void dispose() {
     _sim?.cancel();
+    _timeout?.cancel();
+    _orderSub?.cancel();
     super.dispose();
   }
 }

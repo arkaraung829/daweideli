@@ -70,18 +70,26 @@ class PriceScreen extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.all(16),
             child: FilledButton(
-              onPressed: () async {
-                try {
-                  await booking.findDriver();
-                  if (context.mounted) context.push('/customer/trip');
-                } catch (e) {
-                  if (context.mounted) {
-                    ScaffoldMessenger.of(context).showSnackBar(
-                        SnackBar(content: Text('Could not request: $e')));
-                  }
-                }
-              },
-              child: const Text('ကား ရှာမည် · Find a driver'),
+              onPressed: booking.finding
+                  ? null
+                  : () async {
+                      try {
+                        await booking.findDriver();
+                        if (context.mounted) context.push('/customer/trip');
+                      } catch (e) {
+                        if (context.mounted) {
+                          ScaffoldMessenger.of(context).showSnackBar(
+                              SnackBar(content: Text('Could not request: $e')));
+                        }
+                      }
+                    },
+              child: booking.finding
+                  ? const SizedBox(
+                      height: 20,
+                      width: 20,
+                      child: CircularProgressIndicator(
+                          strokeWidth: 2, color: Colors.white))
+                  : const Text('ကား ရှာမည် · Find a driver'),
             ),
           ),
         ],

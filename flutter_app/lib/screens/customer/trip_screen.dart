@@ -8,7 +8,7 @@ import '../../booking/booking_controller.dart';
 import '../../theme.dart';
 import '../../widgets/map_view.dart';
 
-/// C5–C7 — Finding driver → driver found → live tracking, in one reactive screen.
+/// C5–C7 — Finding → driver found → live tracking, plus the no-driver state.
 /// Jumps to the rate screen when delivered.
 class TripScreen extends StatelessWidget {
   const TripScreen({super.key});
@@ -24,13 +24,23 @@ class TripScreen extends StatelessWidget {
       });
     }
 
-    final searching = order == null || order.status == OrderStatus.searching;
+    final searching = !booking.noDriver &&
+        (order == null || order.status == OrderStatus.searching);
     final points = <MapPoint>[
       if (booking.pickup != null)
         MapPoint(booking.pickup!.lat, booking.pickup!.lng, pinGreen, 'A'),
       if (booking.dropoff != null)
         MapPoint(booking.dropoff!.lat, booking.dropoff!.lng, pinRed, 'B'),
     ];
+
+    Widget sheet;
+    if (booking.noDriver) {
+      sheet = _noDriver(context);
+    } else if (searching) {
+      sheet = _searching(context);
+    } else {
+      sheet = _tracking(context, order!);
+    }
 
     return Scaffold(
       body: Column(
@@ -43,7 +53,7 @@ class TripScreen extends StatelessWidget {
               color: Colors.white,
               borderRadius: BorderRadius.vertical(top: Radius.circular(22)),
             ),
-            child: searching ? _searching(context) : _tracking(context, order),
+            child: sheet,
           ),
         ],
       ),
@@ -52,7 +62,9 @@ class TripScreen extends StatelessWidget {
 
   Widget _liveMap(DeliveryOrder? order, List<MapPoint> points) {
     final driverId = order?.driverId;
-    if (!AppConfig.isConfigured || driverId == null) return MapView(points: points);
+    if (!AppConfig.isConfigured || driverId == null) {
+      return MapView(points: points);
+    }
     return StreamBuilder<Driver>(
       stream: SupabaseService.instance.watchDriver(driverId),
       builder: (context, snap) {
@@ -75,14 +87,66 @@ class TripScreen extends StatelessWidget {
               style: TextStyle(fontWeight: FontWeight.w700)),
           const SizedBox(height: 12),
           TextButton(
-            onPressed: () {
-              context.read<BookingController>().reset();
-              context.go('/customer');
-            },
+            onPressed: () => _confirmCancel(context),
             child: const Text('Cancel'),
           ),
         ],
       );
+
+  Widget _noDriver(BuildContext context) => Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          const Text('😕', style: TextStyle(fontSize: 40)),
+          const SizedBox(height: 4),
+          const Text('No driver available',
+              style: TextStyle(fontWeight: FontWeight.w700, fontSize: 16)),
+          const Padding(
+            padding: EdgeInsets.symmetric(vertical: 6, horizontal: 20),
+            child: Text('All riders are busy right now. Try again in a moment.',
+                textAlign: TextAlign.center,
+                style: TextStyle(color: AppColors.muted, fontSize: 13)),
+          ),
+          FilledButton(
+            onPressed: () => context.read<BookingController>().retry(),
+            child: const Text('ထပ်ရှာမည် · Try again'),
+          ),
+          TextButton(
+            onPressed: () => _confirmCancel(context),
+            child: const Text('Cancel request'),
+          ),
+        ],
+      );
+
+  Future<void> _confirmCancel(BuildContext context) async {
+    final reasons = [
+      '⏱ Driver taking too long',
+      '📍 Wrong pickup/drop-off',
+      '🔁 Booked by mistake',
+      '💬 Other',
+    ];
+    final booking = context.read<BookingController>();
+    final chosen = await showModalBottomSheet<String>(
+      context: context,
+      builder: (_) => SafeArea(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const Padding(
+              padding: EdgeInsets.all(16),
+              child: Text('Why are you cancelling?',
+                  style: TextStyle(fontWeight: FontWeight.w700)),
+            ),
+            for (final r in reasons)
+              ListTile(title: Text(r), onTap: () => Navigator.pop(context, r)),
+            const SizedBox(height: 8),
+          ],
+        ),
+      ),
+    );
+    if (chosen == null || !context.mounted) return;
+    await booking.cancel(chosen);
+    if (context.mounted) context.go('/customer');
+  }
 
   Widget _tracking(BuildContext context, DeliveryOrder o) {
     return Column(
