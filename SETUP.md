@@ -40,6 +40,17 @@ I can do the rest once these exist.
 - ✅ Full database schema (migrations 001–008) — see `database-schema/README.md`
 - ✅ Research-backed pricing defaults seeded for Dawei
 - ✅ Public proposal site + 55 screens + PDFs
+- ✅ **Supabase connected** — project `DaweiDeli` (ref `yughlparibupwgrsfvga`, Mumbai).
+  All migrations applied, `proofs` storage bucket created, keys wired into
+  `flutter_app/env.json` (gitignored). Run with `./flutter_app/run.sh`.
+
+## Still needed to finish auth + maps
+- ⏳ **Google OAuth**: create client IDs in Google Cloud, then paste the Web
+  client id/secret into Supabase → Auth → Providers → Google. (Sign-in won't
+  work until this is done.)
+- ⏳ **Google Maps**: create a Maps API key (billing on) and put it in
+  `env.json` → `GOOGLE_MAPS_API_KEY` to replace the placeholder map.
+- ⏳ **Firebase**: add Android/iOS apps + enable FCM for push.
 
 ## Next (once §1–§4 exist)
 1. Copy & adapt the reusable `canteen_common` services into `dawei_common`.

@@ -16,3 +16,7 @@ node_modules/
 
 # Secrets
 *.env
+
+# local keys
+flutter_app/env.json
+flutter_app/run.sh
