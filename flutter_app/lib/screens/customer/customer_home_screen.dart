@@ -6,7 +6,7 @@ import 'package:provider/provider.dart';
 import '../../theme.dart';
 import '../../widgets/map_view.dart';
 
-/// C2 — Customer home. Map stage + "Where to deliver?" bottom sheet.
+/// C2 — Customer home. Full-screen map + "Where to deliver?" bottom sheet.
 class CustomerHomeScreen extends StatelessWidget {
   const CustomerHomeScreen({super.key});
 
@@ -15,18 +15,22 @@ class CustomerHomeScreen extends StatelessWidget {
     final name = context.watch<AuthProvider>().profile?.fullName ?? '';
     return Scaffold(
       body: Stack(
+        fit: StackFit.expand, // make the map fill the whole screen
         children: [
-          const Positioned.fill(child: MapView()),
+          const MapView(),
           SafeArea(
-            child: Padding(
-              padding: const EdgeInsets.all(12),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  _circle(Icons.menu, () => context.push('/customer/profile')),
-                  _circle(Icons.receipt_long_outlined,
-                      () => context.push('/customer/history')),
-                ],
+            child: Align(
+              alignment: Alignment.topCenter,
+              child: Padding(
+                padding: const EdgeInsets.all(12),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    _circle(Icons.menu, () => context.push('/customer/profile')),
+                    _circle(Icons.receipt_long_outlined,
+                        () => context.push('/customer/history')),
+                  ],
+                ),
               ),
             ),
           ),
@@ -48,7 +52,7 @@ class CustomerHomeScreen extends StatelessWidget {
             InkWell(
               onTap: () => context.push('/customer/new'),
               child: Container(
-                padding: const EdgeInsets.all(14),
+                padding: const EdgeInsets.all(16),
                 decoration: BoxDecoration(
                   color: AppColors.bg,
                   borderRadius: BorderRadius.circular(14),
@@ -58,7 +62,7 @@ class CustomerHomeScreen extends StatelessWidget {
                   children: [
                     Text('📦  ', style: TextStyle(fontSize: 18)),
                     Flexible(
-                      child: Text('ဘယ်ကိုပို့မလဲ?  Where to deliver?',
+                      child: Text('ဘယ်ကိုပို့မလဲ?  ·  Where to?',
                           overflow: TextOverflow.ellipsis,
                           style: TextStyle(
                               fontSize: 16, fontWeight: FontWeight.w600)),
