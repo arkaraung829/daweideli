@@ -1,0 +1,56 @@
+import 'package:flutter/foundation.dart';
+
+import '../models/user_profile.dart';
+import '../services/supabase_service.dart';
+
+enum AuthStatus { unknown, signedOut, needsPhone, ready }
+
+/// Holds the signed-in user + profile and exposes auth actions.
+/// Role-based routing keys off [profile.role]; [status] drives the gate.
+class AuthProvider extends ChangeNotifier {
+  final _svc = SupabaseService.instance;
+
+  AuthStatus _status = AuthStatus.unknown;
+  UserProfile? _profile;
+
+  AuthStatus get status => _status;
+  UserProfile? get profile => _profile;
+
+  AuthProvider() {
+    _svc.authChanges.listen((_) => refresh());
+    refresh();
+  }
+
+  Future<void> refresh() async {
+    if (_svc.currentUser == null) {
+      _set(AuthStatus.signedOut, null);
+      return;
+    }
+    final p = await _svc.myProfile();
+    if (p == null) {
+      _set(AuthStatus.signedOut, null);
+    } else if (p.needsPhone) {
+      _set(AuthStatus.needsPhone, p);
+    } else {
+      _set(AuthStatus.ready, p);
+    }
+  }
+
+  Future<void> signInWithGoogle() => _svc.signInWithGoogle();
+
+  Future<void> savePhone(String phone) async {
+    await _svc.savePhone(phone);
+    await refresh();
+  }
+
+  Future<void> signOut() async {
+    await _svc.signOut();
+    _set(AuthStatus.signedOut, null);
+  }
+
+  void _set(AuthStatus s, UserProfile? p) {
+    _status = s;
+    _profile = p;
+    notifyListeners();
+  }
+}

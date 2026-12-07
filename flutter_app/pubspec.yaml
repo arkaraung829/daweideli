@@ -1,0 +1,28 @@
+name: daweideli
+description: DaweiDeli — on-demand A→B delivery for Dawei (customer + driver).
+publish_to: 'none'
+version: 0.1.0+1
+
+environment:
+  sdk: ^3.10.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+
+  dawei_common:
+    path: ../dawei_common
+
+  provider: ^6.1.1
+  go_router: ^14.2.0
+  google_maps_flutter: ^2.9.0
+  supabase_flutter: ^2.0.0
+  intl: ^0.20.3
+
+dev_dependencies:
+  flutter_lints: ^4.0.0
+
+flutter:
+  uses-material-design: true

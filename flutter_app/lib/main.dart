@@ -1,0 +1,42 @@
+import 'package:dawei_common/dawei_common.dart';
+import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+
+import 'router.dart';
+import 'theme.dart';
+
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+
+  if (AppConfig.isConfigured) {
+    await SupabaseService.init();
+  } else {
+    // Allows the UI to boot for design review before keys are set (see SETUP.md).
+    debugPrint('⚠️  Supabase not configured — running in preview mode.');
+  }
+
+  runApp(const DaweiDeliApp());
+}
+
+class DaweiDeliApp extends StatelessWidget {
+  const DaweiDeliApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return ChangeNotifierProvider(
+      create: (_) => AuthProvider(),
+      child: Builder(
+        builder: (context) {
+          final auth = context.watch<AuthProvider>();
+          final router = buildRouter(auth);
+          return MaterialApp.router(
+            title: 'DaweiDeli',
+            debugShowCheckedModeBanner: false,
+            theme: buildTheme(),
+            routerConfig: router,
+          );
+        },
+      ),
+    );
+  }
+}
