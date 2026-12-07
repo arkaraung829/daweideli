@@ -34,7 +34,7 @@ class TripScreen extends StatelessWidget {
     return Scaffold(
       body: Column(
         children: [
-          Expanded(child: MapView(points: points)),
+          Expanded(child: _liveMap(order, points)),
           Container(
             width: double.infinity,
             padding: const EdgeInsets.fromLTRB(16, 16, 16, 28),
@@ -46,6 +46,22 @@ class TripScreen extends StatelessWidget {
           ),
         ],
       ),
+    );
+  }
+
+  Widget _liveMap(DeliveryOrder? order, List<MapPoint> points) {
+    final driverId = order?.driverId;
+    if (!AppConfig.isConfigured || driverId == null) return MapView(points: points);
+    return StreamBuilder<Driver>(
+      stream: SupabaseService.instance.watchDriver(driverId),
+      builder: (context, snap) {
+        final pts = [...points];
+        final d = snap.data;
+        if (d != null && d.currentLat != null && d.currentLng != null) {
+          pts.add(MapPoint(d.currentLat!, d.currentLng!, AppColors.primary, 'D'));
+        }
+        return MapView(points: pts);
+      },
     );
   }
 

@@ -1,3 +1,5 @@
+import 'dart:typed_data';
+
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../config/app_config.dart';
@@ -141,11 +143,18 @@ class SupabaseService {
       .eq('status', 'searching')
       .map((rows) => rows.map((r) => DeliveryOrder.fromJson(r)).toList());
 
+  /// Live driver row (location updates) for the customer's tracking map.
+  Stream<Driver> watchDriver(String driverId) => _c
+      .from('drivers')
+      .stream(primaryKey: ['id'])
+      .eq('id', driverId)
+      .map((rows) => Driver.fromJson(rows.first));
+
   // ---- Storage ------------------------------------------------------------
-  Future<String> uploadProof(String path, List<int> bytes) async {
+  Future<String> uploadProof(String path, Uint8List bytes) async {
     await _c.storage.from(AppConfig.proofsBucket).uploadBinary(
           path,
-          bytes as dynamic,
+          bytes,
           fileOptions: const FileOptions(upsert: true),
         );
     return _c.storage.from(AppConfig.proofsBucket).getPublicUrl(path);
