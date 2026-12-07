@@ -57,9 +57,12 @@ class CustomerHomeScreen extends StatelessWidget {
                 child: const Row(
                   children: [
                     Text('📦  ', style: TextStyle(fontSize: 18)),
-                    Text('ဘယ်ကိုပို့မလဲ?  Where to deliver?',
-                        style: TextStyle(
-                            fontSize: 16, fontWeight: FontWeight.w600)),
+                    Flexible(
+                      child: Text('ဘယ်ကိုပို့မလဲ?  Where to deliver?',
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(
+                              fontSize: 16, fontWeight: FontWeight.w600)),
+                    ),
                   ],
                 ),
               ),
