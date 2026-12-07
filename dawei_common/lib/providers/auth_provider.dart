@@ -23,18 +23,24 @@ class AuthProvider extends ChangeNotifier {
   }
 
   Future<void> refresh() async {
-    if (_svc.currentUser == null) {
-      _set(AuthStatus.signedOut, null);
-      return;
-    }
-    final p = await _svc.myProfile();
-    if (p == null) {
-      _set(AuthStatus.signedOut, null);
-    } else if (p.needsPhone) {
-      _set(AuthStatus.needsPhone, p);
-    } else {
-      _set(AuthStatus.ready, p);
-      NotificationService.instance.init(); // register FCM token (fire-and-forget)
+    try {
+      if (_svc.currentUser == null) {
+        _set(AuthStatus.signedOut, null);
+        return;
+      }
+      // Don't let a slow/failed profile fetch hang the app on the splash.
+      final p = await _svc.myProfile().timeout(const Duration(seconds: 10));
+      if (p == null) {
+        _set(AuthStatus.signedOut, null);
+      } else if (p.needsPhone) {
+        _set(AuthStatus.needsPhone, p);
+      } else {
+        _set(AuthStatus.ready, p);
+        NotificationService.instance.init(); // register FCM token (fire-and-forget)
+      }
+    } catch (e) {
+      debugPrint('auth refresh failed: $e');
+      _set(AuthStatus.signedOut, null); // fall back to sign-in rather than hang
     }
   }
 
