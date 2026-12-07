@@ -1,11 +1,12 @@
 import 'package:dawei_common/dawei_common.dart';
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
 import '../../theme.dart';
+import '../../widgets/map_view.dart';
 
 /// C2 — Customer home. Map stage + "Where to deliver?" bottom sheet.
-/// Map widget + A/B picker + price flow wired in Phase 2 (see mockups C2–C8).
 class CustomerHomeScreen extends StatelessWidget {
   const CustomerHomeScreen({super.key});
 
@@ -15,17 +16,16 @@ class CustomerHomeScreen extends StatelessWidget {
     return Scaffold(
       body: Stack(
         children: [
-          // TODO(phase2): GoogleMap here.
-          Container(color: const Color(0xFFDCE9F7)),
+          const Positioned.fill(child: MapView()),
           SafeArea(
             child: Padding(
               padding: const EdgeInsets.all(12),
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  _circle(Icons.menu,
-                      () => context.read<AuthProvider>().signOut()),
-                  _circle(Icons.notifications_none, () {}),
+                  _circle(Icons.menu, () => context.push('/customer/profile')),
+                  _circle(Icons.receipt_long_outlined,
+                      () => context.push('/customer/history')),
                 ],
               ),
             ),
@@ -46,7 +46,7 @@ class CustomerHomeScreen extends StatelessWidget {
             Text('Hi $name', style: const TextStyle(color: AppColors.muted)),
             const SizedBox(height: 8),
             InkWell(
-              onTap: () {}, // TODO(phase2): open Set A/B flow
+              onTap: () => context.push('/customer/new'),
               child: Container(
                 padding: const EdgeInsets.all(14),
                 decoration: BoxDecoration(

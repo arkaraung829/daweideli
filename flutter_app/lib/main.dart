@@ -2,6 +2,7 @@ import 'package:dawei_common/dawei_common.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import 'booking/booking_controller.dart';
 import 'router.dart';
 import 'theme.dart';
 
@@ -23,8 +24,11 @@ class DaweiDeliApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ChangeNotifierProvider(
-      create: (_) => AuthProvider(),
+    return MultiProvider(
+      providers: [
+        ChangeNotifierProvider(create: (_) => AuthProvider()),
+        ChangeNotifierProvider(create: (_) => BookingController()),
+      ],
       child: Builder(
         builder: (context) {
           final auth = context.watch<AuthProvider>();
