@@ -112,8 +112,15 @@ class DriverHomeScreen extends StatelessWidget {
                 Expanded(
                   child: FilledButton(
                     onPressed: () async {
-                      await d.accept(o);
-                      if (context.mounted) context.push('/driver/job');
+                      try {
+                        await d.accept(o);
+                        if (context.mounted) context.push('/driver/job');
+                      } catch (e) {
+                        if (context.mounted) {
+                          ScaffoldMessenger.of(context).showSnackBar(
+                              SnackBar(content: Text('Could not accept: $e')));
+                        }
+                      }
                     },
                     child: const Text('လက်ခံမည် · Accept'),
                   ),

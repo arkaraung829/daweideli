@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:url_launcher/url_launcher.dart';
 import 'package:provider/provider.dart';
 
 import '../../driver/driver_controller.dart';
@@ -70,7 +71,7 @@ class _ActiveJobScreenState extends State<ActiveJobScreen> {
             Text(o?.pickup.label ?? '', style: _sub()),
             const SizedBox(height: 10),
             OutlinedButton.icon(
-                onPressed: () {},
+                onPressed: () => _call(o?.pickup.phone),
                 icon: const Icon(Icons.call),
                 label: const Text('Call sender')),
             const SizedBox(height: 8),
@@ -107,6 +108,11 @@ class _ActiveJobScreenState extends State<ActiveJobScreen> {
               ),
             ),
             const SizedBox(height: 10),
+            OutlinedButton.icon(
+                onPressed: () => _call(o?.dropoff.phone),
+                icon: const Icon(Icons.call),
+                label: const Text('Call receiver')),
+            const SizedBox(height: 8),
             FilledButton.icon(
               onPressed: () => _delivered(d),
               icon: const Icon(Icons.camera_alt),
@@ -127,6 +133,12 @@ class _ActiveJobScreenState extends State<ActiveJobScreen> {
           ],
         );
     }
+  }
+
+  Future<void> _call(String? phone) async {
+    if (phone == null || phone.isEmpty) return;
+    final uri = Uri(scheme: 'tel', path: phone);
+    if (await canLaunchUrl(uri)) await launchUrl(uri);
   }
 
   TextStyle _t() => const TextStyle(fontWeight: FontWeight.w700);

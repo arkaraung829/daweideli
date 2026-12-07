@@ -104,6 +104,16 @@ class SupabaseService {
       .map((rows) => DeliveryOrder.fromJson(rows.first));
 
   // ---- Driver -------------------------------------------------------------
+  /// Promote the current user to an (auto-approved) driver.
+  Future<void> registerDriver(String plate) =>
+      _c.rpc('register_driver', params: {'p_plate': plate});
+
+  /// Look up a driver's phone (for the customer's call button).
+  Future<String?> driverPhone(String driverId) async {
+    final row = await _c.from('profiles').select('phone').eq('id', driverId).maybeSingle();
+    return row?['phone'] as String?;
+  }
+
   Future<Driver?> myDriver() async {
     final row = await _c
         .from('drivers')

@@ -2,6 +2,7 @@ import 'package:dawei_common/dawei_common.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../../booking/booking_controller.dart';
 import '../../theme.dart';
@@ -103,7 +104,16 @@ class TripScreen extends StatelessWidget {
                   style: TextStyle(fontSize: 13)),
             ),
             IconButton(
-                onPressed: () {}, icon: const Icon(Icons.call, color: AppColors.primary)),
+                onPressed: () async {
+                  final id = o.driverId;
+                  if (id == null) return;
+                  final ph = await SupabaseService.instance.driverPhone(id);
+                  if (ph != null) {
+                    final uri = Uri(scheme: 'tel', path: ph);
+                    if (await canLaunchUrl(uri)) await launchUrl(uri);
+                  }
+                },
+                icon: const Icon(Icons.call, color: AppColors.primary)),
             IconButton(
                 onPressed: () {}, icon: const Icon(Icons.message_outlined)),
           ],

@@ -43,6 +43,11 @@ class AuthProvider extends ChangeNotifier {
     await refresh();
   }
 
+  Future<void> becomeDriver(String plate) async {
+    await _svc.registerDriver(plate);
+    await refresh();
+  }
+
   Future<void> signOut() async {
     await _svc.signOut();
     _set(AuthStatus.signedOut, null);
