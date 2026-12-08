@@ -7,6 +7,7 @@ import 'screens/auth/add_phone_screen.dart';
 import 'screens/customer/customer_home_screen.dart';
 import 'screens/customer/search_location_screen.dart';
 import 'screens/customer/price_screen.dart';
+import 'screens/customer/confirm_pickup_screen.dart';
 import 'screens/customer/trip_screen.dart';
 import 'screens/customer/delivered_screen.dart';
 import 'screens/customer/history_screen.dart';
@@ -50,6 +51,9 @@ GoRouter buildRouter(AuthProvider auth) {
       GoRoute(
           path: '/customer/new', builder: (_, __) => const SearchLocationScreen()),
       GoRoute(path: '/customer/price', builder: (_, __) => const PriceScreen()),
+      GoRoute(
+          path: '/customer/confirm-pickup',
+          builder: (_, __) => const ConfirmPickupScreen()),
       GoRoute(path: '/customer/trip', builder: (_, __) => const TripScreen()),
       GoRoute(
           path: '/customer/delivered',
