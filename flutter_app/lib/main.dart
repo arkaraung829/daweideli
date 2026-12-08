@@ -5,6 +5,7 @@ import 'package:provider/provider.dart';
 
 import 'booking/booking_controller.dart';
 import 'driver/driver_controller.dart';
+import 'firebase_options.dart';
 import 'router.dart';
 import 'theme.dart';
 import 'widgets/offline_banner.dart';
@@ -14,7 +15,7 @@ Future<void> main() async {
 
   // Firebase (push). Guarded: missing config (e.g. iOS without APNs) won't crash.
   try {
-    await Firebase.initializeApp();
+    await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
   } catch (e) {
     debugPrint('Firebase init skipped: $e');
   }

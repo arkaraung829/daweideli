@@ -74,12 +74,12 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
             initialChildSize: 0.42,
             minChildSize: 0.42,
             maxChildSize: 0.85,
-            builder: (context, controller) => Container(
-              decoration: const BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.vertical(top: Radius.circular(22)),
-                boxShadow: [BoxShadow(color: Colors.black26, blurRadius: 16)],
-              ),
+            builder: (context, controller) => Material(
+              color: Colors.white,
+              elevation: 16,
+              borderRadius:
+                  const BorderRadius.vertical(top: Radius.circular(22)),
+              clipBehavior: Clip.antiAlias,
               child: ListView(
                 controller: controller,
                 padding: const EdgeInsets.fromLTRB(16, 10, 16, 20),
