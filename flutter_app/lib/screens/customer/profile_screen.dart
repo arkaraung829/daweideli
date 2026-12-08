@@ -39,9 +39,11 @@ class ProfileScreen extends StatelessWidget {
           Card(
             child: Column(
               children: [
-                const ListTile(
-                    leading: Icon(Icons.place_outlined),
-                    title: Text('Saved places')),
+                ListTile(
+                    leading: const Icon(Icons.place_outlined),
+                    title: const Text('Saved places'),
+                    trailing: const Icon(Icons.chevron_right),
+                    onTap: () => context.push('/customer/saved-places')),
                 const ListTile(
                     leading: Icon(Icons.language), title: Text('Language · မြန်မာ')),
                 const ListTile(

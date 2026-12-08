@@ -12,6 +12,7 @@ import 'screens/customer/trip_screen.dart';
 import 'screens/customer/delivered_screen.dart';
 import 'screens/customer/history_screen.dart';
 import 'screens/customer/profile_screen.dart';
+import 'screens/customer/saved_places_screen.dart';
 import 'screens/driver/driver_home_screen.dart';
 import 'screens/driver/active_job_screen.dart';
 import 'screens/driver/earnings_screen.dart';
@@ -62,6 +63,9 @@ GoRouter buildRouter(AuthProvider auth) {
           path: '/customer/history', builder: (_, __) => const HistoryScreen()),
       GoRoute(
           path: '/customer/profile', builder: (_, __) => const ProfileScreen()),
+      GoRoute(
+          path: '/customer/saved-places',
+          builder: (_, __) => const SavedPlacesScreen()),
 
       // Driver
       GoRoute(path: '/driver', builder: (_, __) => const DriverHomeScreen()),

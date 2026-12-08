@@ -151,7 +151,13 @@ class _SearchLocationScreenState extends State<SearchLocationScreen> {
   Widget build(BuildContext context) {
     final typing = _activeCtrl.text.trim().isNotEmpty;
     return Scaffold(
-      appBar: AppBar(title: const Text('Where to deliver?')),
+      appBar: AppBar(
+        title: const Text('Where to deliver?'),
+        leading: IconButton(
+          icon: const Icon(Icons.close),
+          onPressed: () => context.pop(),
+        ),
+      ),
       body: Column(
         children: [
           Container(
@@ -241,6 +247,7 @@ class _SearchLocationScreenState extends State<SearchLocationScreen> {
   }
 
   Widget _searchResults() => ListView(
+        keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
         children: [
           for (final r in _results)
             ListTile(
@@ -259,6 +266,7 @@ class _SearchLocationScreenState extends State<SearchLocationScreen> {
       );
 
   Widget _suggestions() => ListView(
+        keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
         children: [
           ListTile(
             leading: const Icon(Icons.map_outlined, color: AppColors.primary),

@@ -179,7 +179,16 @@ class TripScreen extends StatelessWidget {
                 },
                 icon: const Icon(Icons.call, color: AppColors.primary)),
             IconButton(
-                onPressed: () {}, icon: const Icon(Icons.message_outlined)),
+                onPressed: () async {
+                  final id = o.driverId;
+                  if (id == null) return;
+                  final ph = await SupabaseService.instance.driverPhone(id);
+                  if (ph != null) {
+                    final uri = Uri(scheme: 'sms', path: ph);
+                    if (await canLaunchUrl(uri)) await launchUrl(uri);
+                  }
+                },
+                icon: const Icon(Icons.message_outlined)),
           ],
         ),
       ],

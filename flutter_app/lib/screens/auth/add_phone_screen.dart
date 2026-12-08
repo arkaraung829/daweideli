@@ -1,5 +1,6 @@
 import 'package:dawei_common/dawei_common.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 
 /// C1b — one-time phone capture after first Google sign-in.
@@ -39,6 +40,10 @@ class _AddPhoneScreenState extends State<AddPhoneScreen> {
             TextField(
               controller: _controller,
               keyboardType: TextInputType.phone,
+              inputFormatters: [
+                FilteringTextInputFormatter.digitsOnly,
+                LengthLimitingTextInputFormatter(11),
+              ],
               onChanged: (_) => setState(() {}),
               decoration: InputDecoration(
                 prefixText: '🇲🇲 +95  ',
