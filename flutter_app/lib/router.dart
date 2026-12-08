@@ -5,7 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'screens/auth/sign_in_screen.dart';
 import 'screens/auth/add_phone_screen.dart';
 import 'screens/customer/customer_home_screen.dart';
-import 'screens/customer/set_location_screen.dart';
+import 'screens/customer/search_location_screen.dart';
 import 'screens/customer/price_screen.dart';
 import 'screens/customer/trip_screen.dart';
 import 'screens/customer/delivered_screen.dart';
@@ -48,7 +48,7 @@ GoRouter buildRouter(AuthProvider auth) {
       // Customer
       GoRoute(path: '/customer', builder: (_, __) => const CustomerHomeScreen()),
       GoRoute(
-          path: '/customer/new', builder: (_, __) => const SetLocationScreen()),
+          path: '/customer/new', builder: (_, __) => const SearchLocationScreen()),
       GoRoute(path: '/customer/price', builder: (_, __) => const PriceScreen()),
       GoRoute(path: '/customer/trip', builder: (_, __) => const TripScreen()),
       GoRoute(
