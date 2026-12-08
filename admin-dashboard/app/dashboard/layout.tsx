@@ -1,19 +1,4 @@
-import Link from 'next/link';
-
-const nav = [
-  ['/dashboard', '📊 Dashboard'],
-  ['/dashboard/dispatch', '🗺 Live dispatch'],
-  ['/dashboard/orders', '📋 Orders'],
-  ['/dashboard/drivers', '🏍 Drivers & KYC'],
-  ['/dashboard/customers', '👤 Customers'],
-  ['/dashboard/disputes', '⚠️ Disputes'],
-  ['/dashboard/pricing', '💲 Pricing'],
-  ['/dashboard/payouts', '💵 Payouts'],
-  ['/dashboard/promotions', '🎟 Promotions'],
-  ['/dashboard/reports', '📈 Reports'],
-  ['/dashboard/announcements', '📢 Announcements'],
-  ['/dashboard/settings', '⚙️ Settings'],
-];
+import Sidebar from '@/components/Sidebar';
 
 export default function DashboardLayout({
   children,
@@ -22,15 +7,14 @@ export default function DashboardLayout({
 }) {
   return (
     <div className="layout">
-      <aside className="side">
-        <div className="brand">📦 DaweiDeli</div>
-        {nav.map(([href, label]) => (
-          <Link key={href} href={href}>
-            {label}
-          </Link>
-        ))}
-      </aside>
-      <main className="main">{children}</main>
+      <Sidebar />
+      <main className="main">
+        <div className="topbar">
+          <span className="t">DaweiDeli — Operator Console</span>
+          <a href="/logout" className="btn ghost">Log out</a>
+        </div>
+        <div className="content">{children}</div>
+      </main>
     </div>
   );
 }
