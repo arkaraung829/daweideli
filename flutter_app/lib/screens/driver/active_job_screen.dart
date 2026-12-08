@@ -1,15 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:url_launcher/url_launcher.dart';
+import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../../driver/driver_controller.dart';
 import '../../theme.dart';
 import '../../widgets/map_view.dart';
 
-/// D5/D6 — Active job: go to pickup → camera photo-proof → go to drop-off →
-/// collect cash fee → camera photo-proof → delivered. Real photo + GPS via
-/// DriverController (uploads to Supabase storage, advances status).
+/// D5/D6 — Active job (Uber-Driver style): full map with the route, a step
+/// sheet, call button, collect-fee card, and camera photo-proof at each stage.
 class ActiveJobScreen extends StatefulWidget {
   const ActiveJobScreen({super.key});
   @override
@@ -32,6 +32,12 @@ class _ActiveJobScreenState extends State<ActiveJobScreen> {
     if (mounted) setState(() { _busy = false; _stage = 2; });
   }
 
+  Future<void> _call(String? phone) async {
+    if (phone == null || phone.isEmpty) return;
+    final uri = Uri(scheme: 'tel', path: phone);
+    if (await canLaunchUrl(uri)) await launchUrl(uri);
+  }
+
   @override
   Widget build(BuildContext context) {
     final d = context.read<DriverController>();
@@ -41,18 +47,25 @@ class _ActiveJobScreenState extends State<ActiveJobScreen> {
       if (o != null) MapPoint(o.dropoff.lat, o.dropoff.lng, pinRed, 'B'),
     ];
     return Scaffold(
-      body: Column(
+      body: Stack(
+        fit: StackFit.expand,
         children: [
-          Expanded(child: MapView(points: points)),
-          Container(
-            width: double.infinity,
-            padding: const EdgeInsets.fromLTRB(16, 16, 16, 28),
-            color: Colors.white,
-            child: _busy
-                ? const Padding(
-                    padding: EdgeInsets.all(20),
-                    child: Center(child: CircularProgressIndicator()))
-                : _body(context, d),
+          MapView(points: points),
+          Positioned(
+            left: 0, right: 0, bottom: 0,
+            child: Container(
+              padding: const EdgeInsets.fromLTRB(16, 18, 16, 28),
+              decoration: const BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.vertical(top: Radius.circular(22)),
+                boxShadow: [BoxShadow(color: Colors.black26, blurRadius: 16)],
+              ),
+              child: _busy
+                  ? const Padding(
+                      padding: EdgeInsets.all(16),
+                      child: Center(child: CircularProgressIndicator()))
+                  : _body(context, d),
+            ),
           ),
         ],
       ),
@@ -61,62 +74,50 @@ class _ActiveJobScreenState extends State<ActiveJobScreen> {
 
   Widget _body(BuildContext context, DriverController d) {
     final o = d.active;
+    final ks = NumberFormat.decimalPattern();
     switch (_stage) {
       case 0:
-        return Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text('Go to pickup (A)', style: _t()),
-            Text(o?.pickup.label ?? '', style: _sub()),
-            const SizedBox(height: 10),
-            OutlinedButton.icon(
-                onPressed: () => _call(o?.pickup.phone),
-                icon: const Icon(Icons.call),
-                label: const Text('Call sender')),
-            const SizedBox(height: 8),
-            FilledButton.icon(
-              onPressed: () => _pickedUp(d),
-              icon: const Icon(Icons.camera_alt),
-              label: const Text('ကုန်ယူပြီ · Picked up (photo)'),
-            ),
-          ],
+        return _step(
+          title: 'Pick up the item',
+          place: o?.pickup.label ?? '',
+          color: AppColors.success,
+          phone: o?.pickup.phone,
+          callLabel: 'Call sender',
+          action: '📷  Confirm pickup',
+          onAction: () => _pickedUp(d),
         );
       case 1:
         return Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('Go to drop-off (B)', style: _t()),
-            Text(o?.dropoff.label ?? '', style: _sub()),
-            const SizedBox(height: 8),
+            _header('Deliver to drop-off', o?.dropoff.label ?? '', AppColors.danger),
+            const SizedBox(height: 10),
             Container(
-              padding: const EdgeInsets.all(12),
+              padding: const EdgeInsets.all(14),
               decoration: BoxDecoration(
                 color: const Color(0xFFEAF2FD),
                 borderRadius: BorderRadius.circular(12),
                 border: Border.all(color: const Color(0xFFC7DDF7)),
               ),
               child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  const Text('Collect delivery fee'),
-                  Text('${o?.deliveryFee ?? 0} Ks',
+                  const Expanded(
+                      child: Text('Collect delivery fee (cash)')),
+                  Text('${ks.format(o?.deliveryFee ?? 0)} Ks',
                       style: const TextStyle(
-                          fontWeight: FontWeight.w800, color: AppColors.accent)),
+                          fontWeight: FontWeight.w800,
+                          color: AppColors.accent,
+                          fontSize: 16)),
                 ],
               ),
             ),
-            const SizedBox(height: 10),
-            OutlinedButton.icon(
-                onPressed: () => _call(o?.dropoff.phone),
-                icon: const Icon(Icons.call),
-                label: const Text('Call receiver')),
-            const SizedBox(height: 8),
-            FilledButton.icon(
-              onPressed: () => _delivered(d),
-              icon: const Icon(Icons.camera_alt),
-              label: const Text('ပို့ပြီး · Delivered (photo)'),
+            const SizedBox(height: 12),
+            _actions(
+              phone: o?.dropoff.phone,
+              callLabel: 'Call receiver',
+              action: '📷  Confirm delivery',
+              onAction: () => _delivered(d),
             ),
           ],
         );
@@ -124,23 +125,93 @@ class _ActiveJobScreenState extends State<ActiveJobScreen> {
         return Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const Text('🎉', style: TextStyle(fontSize: 40)),
-            const Text('Job complete', style: TextStyle(fontWeight: FontWeight.w800)),
-            const SizedBox(height: 12),
-            FilledButton(
+            const Text('🎉', style: TextStyle(fontSize: 44)),
+            const Text('Delivery complete',
+                style: TextStyle(fontWeight: FontWeight.w800, fontSize: 16)),
+            const SizedBox(height: 14),
+            SizedBox(
+              width: double.infinity,
+              child: FilledButton(
                 onPressed: () => context.go('/driver'),
-                child: const Text('နောက်တစ်ခု · Next job')),
+                child: const Text('Back online · နောက်တစ်ခု'),
+              ),
+            ),
           ],
         );
     }
   }
 
-  Future<void> _call(String? phone) async {
-    if (phone == null || phone.isEmpty) return;
-    final uri = Uri(scheme: 'tel', path: phone);
-    if (await canLaunchUrl(uri)) await launchUrl(uri);
-  }
+  Widget _step({
+    required String title,
+    required String place,
+    required Color color,
+    required String? phone,
+    required String callLabel,
+    required String action,
+    required VoidCallback onAction,
+  }) =>
+      Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          _header(title, place, color),
+          const SizedBox(height: 12),
+          _actions(
+              phone: phone, callLabel: callLabel, action: action, onAction: onAction),
+        ],
+      );
 
-  TextStyle _t() => const TextStyle(fontWeight: FontWeight.w700);
-  TextStyle _sub() => const TextStyle(color: AppColors.muted);
+  Widget _header(String title, String place, Color color) => Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Container(
+            width: 12, height: 12,
+            margin: const EdgeInsets.only(top: 4),
+            decoration: BoxDecoration(color: color, shape: BoxShape.circle),
+          ),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(title,
+                    style: const TextStyle(
+                        fontWeight: FontWeight.w800, fontSize: 16)),
+                Text(place,
+                    style: const TextStyle(color: AppColors.muted)),
+              ],
+            ),
+          ),
+        ],
+      );
+
+  Widget _actions({
+    required String? phone,
+    required String callLabel,
+    required String action,
+    required VoidCallback onAction,
+  }) =>
+      Row(
+        children: [
+          Expanded(
+            child: OutlinedButton.icon(
+              onPressed: () => _call(phone),
+              icon: const Icon(Icons.call),
+              label: Text(callLabel, overflow: TextOverflow.ellipsis),
+              style: OutlinedButton.styleFrom(
+                  minimumSize: const Size.fromHeight(50)),
+            ),
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            flex: 2,
+            child: FilledButton(
+              onPressed: onAction,
+              style:
+                  FilledButton.styleFrom(minimumSize: const Size.fromHeight(50)),
+              child: Text(action),
+            ),
+          ),
+        ],
+      );
 }
