@@ -39,10 +39,18 @@ class _AddPhoneScreenState extends State<AddPhoneScreen> {
             TextField(
               controller: _controller,
               keyboardType: TextInputType.phone,
-              decoration: const InputDecoration(
+              onChanged: (_) => setState(() {}),
+              decoration: InputDecoration(
                 prefixText: '🇲🇲 +95  ',
                 hintText: '9 xxx xxx xxx',
-                border: OutlineInputBorder(),
+                border: const OutlineInputBorder(),
+                suffixIcon: _controller.text.isNotEmpty
+                    ? IconButton(
+                        icon: const Icon(Icons.close, size: 18),
+                        splashRadius: 18,
+                        onPressed: () => setState(_controller.clear),
+                      )
+                    : null,
               ),
             ),
             const SizedBox(height: 16),

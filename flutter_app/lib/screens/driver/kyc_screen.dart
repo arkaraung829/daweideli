@@ -54,10 +54,18 @@ class _KycScreenState extends State<KycScreen> {
           TextField(
             controller: _plate,
             textCapitalization: TextCapitalization.characters,
-            decoration: const InputDecoration(
+            onChanged: (_) => setState(() {}),
+            decoration: InputDecoration(
                 labelText: 'Plate number *',
                 hintText: '1A/____',
-                border: OutlineInputBorder()),
+                border: const OutlineInputBorder(),
+                suffixIcon: _plate.text.isNotEmpty
+                    ? IconButton(
+                        icon: const Icon(Icons.close, size: 18),
+                        splashRadius: 18,
+                        onPressed: () => setState(_plate.clear),
+                      )
+                    : null),
           ),
           const SizedBox(height: 16),
           FilledButton(

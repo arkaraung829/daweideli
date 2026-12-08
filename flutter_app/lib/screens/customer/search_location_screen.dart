@@ -211,13 +211,28 @@ class _SearchLocationScreenState extends State<SearchLocationScreen> {
           child: TextField(
             controller: controller,
             focusNode: focusNode,
-            onTap: onTap,
+            onTap: () {
+              onTap();
+              // Select all so a pre-filled value can be replaced immediately.
+              controller.selection = TextSelection(
+                  baseOffset: 0, extentOffset: controller.text.length);
+            },
             onChanged: onChanged,
             decoration: InputDecoration(
               hintText: hint,
               border: InputBorder.none,
               isDense: true,
               contentPadding: const EdgeInsets.symmetric(vertical: 12),
+              suffixIcon: controller.text.isNotEmpty
+                  ? IconButton(
+                      icon: const Icon(Icons.close, size: 18),
+                      splashRadius: 18,
+                      onPressed: () {
+                        controller.clear();
+                        onChanged('');
+                      },
+                    )
+                  : null,
             ),
           ),
         ),
