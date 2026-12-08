@@ -5,6 +5,10 @@ class AppConfig {
   static const supabaseAnonKey = String.fromEnvironment('SUPABASE_ANON_KEY');
   static const googleMapsApiKey = String.fromEnvironment('GOOGLE_MAPS_API_KEY');
 
+  /// OAuth deep-link redirect scheme (per-app so customer & driver can coexist).
+  static const oauthRedirect = String.fromEnvironment('OAUTH_REDIRECT',
+      defaultValue: 'daweideli://login-callback');
+
   /// Storage bucket for KYC + proof-of-delivery photos.
   static const proofsBucket = 'proofs';
 

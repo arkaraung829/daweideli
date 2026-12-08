@@ -4,7 +4,6 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import 'booking/booking_controller.dart';
-import 'driver/driver_controller.dart';
 import 'firebase_options.dart';
 import 'router.dart';
 import 'theme.dart';
@@ -39,7 +38,6 @@ class DaweiDeliApp extends StatelessWidget {
       providers: [
         ChangeNotifierProvider(create: (_) => AuthProvider()),
         ChangeNotifierProvider(create: (_) => BookingController()),
-        ChangeNotifierProvider(create: (_) => DriverController()),
       ],
       child: Builder(
         builder: (context) {

@@ -26,3 +26,8 @@ admin-dashboard/.next/
 # firebase app configs (regenerate via firebase apps:sdkconfig)
 flutter_app/android/app/google-services.json
 flutter_app/ios/Runner/GoogleService-Info.plist
+flutter_driver_app/env.json
+flutter_driver_app/run.sh
+flutter_driver_app/android/local.properties
+flutter_driver_app/android/app/google-services.json
+flutter_driver_app/ios/Runner/GoogleService-Info.plist

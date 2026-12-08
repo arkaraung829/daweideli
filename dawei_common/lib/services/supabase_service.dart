@@ -26,11 +26,9 @@ class SupabaseService {
   User? get currentUser => _c.auth.currentUser;
   Stream<AuthState> get authChanges => _c.auth.onAuthStateChange;
 
-  static const oauthRedirect = 'daweideli://login-callback';
-
   Future<void> signInWithGoogle() => _c.auth.signInWithOAuth(
         OAuthProvider.google,
-        redirectTo: oauthRedirect,
+        redirectTo: AppConfig.oauthRedirect,
         authScreenLaunchMode: LaunchMode.externalApplication,
       );
 

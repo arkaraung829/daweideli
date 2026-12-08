@@ -50,12 +50,6 @@ class ProfileScreen extends StatelessWidget {
                     leading: Icon(Icons.help_outline),
                     title: Text('Help & support')),
                 ListTile(
-                  leading: const Icon(Icons.motorcycle, color: AppColors.primary),
-                  title: const Text('Become a driver'),
-                  trailing: const Icon(Icons.chevron_right),
-                  onTap: () => context.push('/driver/kyc'),
-                ),
-                ListTile(
                   leading: const Icon(Icons.logout, color: AppColors.danger),
                   title: const Text('Log out',
                       style: TextStyle(color: AppColors.danger)),

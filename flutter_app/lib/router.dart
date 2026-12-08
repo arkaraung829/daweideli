@@ -13,10 +13,6 @@ import 'screens/customer/delivered_screen.dart';
 import 'screens/customer/history_screen.dart';
 import 'screens/customer/profile_screen.dart';
 import 'screens/customer/saved_places_screen.dart';
-import 'screens/driver/driver_home_screen.dart';
-import 'screens/driver/active_job_screen.dart';
-import 'screens/driver/earnings_screen.dart';
-import 'screens/driver/kyc_screen.dart';
 
 /// Auth-gated, role-based routing.
 /// signedOut → /sign-in · needsPhone → /add-phone · ready → role home.
@@ -34,10 +30,8 @@ GoRouter buildRouter(AuthProvider auth) {
         case AuthStatus.needsPhone:
           return loc == '/add-phone' ? null : '/add-phone';
         case AuthStatus.ready:
-          final home =
-              auth.profile?.role == UserRole.driver ? '/driver' : '/customer';
           if (loc == '/' || loc == '/sign-in' || loc == '/add-phone') {
-            return home;
+            return '/customer';
           }
           return null;
       }
@@ -66,13 +60,6 @@ GoRouter buildRouter(AuthProvider auth) {
       GoRoute(
           path: '/customer/saved-places',
           builder: (_, __) => const SavedPlacesScreen()),
-
-      // Driver
-      GoRoute(path: '/driver', builder: (_, __) => const DriverHomeScreen()),
-      GoRoute(path: '/driver/kyc', builder: (_, __) => const KycScreen()),
-      GoRoute(path: '/driver/job', builder: (_, __) => const ActiveJobScreen()),
-      GoRoute(
-          path: '/driver/earnings', builder: (_, __) => const EarningsScreen()),
     ],
   );
 }
