@@ -30,7 +30,7 @@ export default async function OrdersPage() {
           <tbody>
             {orders.map((o) => (
               <tr key={o.id}>
-                <td>{o.id}</td>
+                <td><a href={`/dashboard/orders/${o.id}`}>{o.id}</a></td>
                 <td>{(o.pickup_label ?? 'A')} → {(o.dropoff_label ?? 'B')}</td>
                 <td>{o.delivery_fee?.toLocaleString()}</td>
                 <td><span className={`pill ${pill[o.status] ?? ''}`}>{o.status}</span></td>
