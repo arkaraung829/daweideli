@@ -9,8 +9,8 @@ import '../../services/places_store.dart';
 import '../../theme.dart';
 import '../../widgets/map_view.dart';
 
-/// C2 — Customer home (Uber-style): full-screen map + a sheet with the
-/// "Where to?" bar and quick access to Home / Work / recent destinations.
+/// C2 — Customer home (Uber/Grab style): full-screen map + a draggable sheet
+/// with the "Where to?" bar, always-present Home/Work shortcuts, and recents.
 class CustomerHomeScreen extends StatefulWidget {
   const CustomerHomeScreen({super.key});
   @override
@@ -35,7 +35,6 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
     if (mounted) setState(() { _home = h; _work = w; _recents = r; });
   }
 
-  /// One-tap book: pickup = current location, drop-off = the chosen place.
   Future<void> _quickBook(SavedPlace dest) async {
     final booking = context.read<BookingController>();
     final pos = await LocationService.instance.current();
@@ -50,11 +49,6 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
   @override
   Widget build(BuildContext context) {
     final name = context.watch<AuthProvider>().profile?.fullName ?? '';
-    final quick = <SavedPlace>[
-      if (_home != null) _home!,
-      if (_work != null) _work!,
-      ..._recents.take(2),
-    ];
     return Scaffold(
       body: Stack(
         fit: StackFit.expand,
@@ -76,63 +70,119 @@ class _CustomerHomeScreenState extends State<CustomerHomeScreen> {
               ),
             ),
           ),
-        ],
-      ),
-      bottomSheet: Container(
-        width: double.infinity,
-        padding: const EdgeInsets.fromLTRB(16, 14, 16, 20),
-        decoration: const BoxDecoration(
-          color: Colors.white,
-          borderRadius: BorderRadius.vertical(top: Radius.circular(22)),
-          boxShadow: [BoxShadow(color: Colors.black12, blurRadius: 12)],
-        ),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text('Hi ${name.split(' ').first}',
-                style: const TextStyle(
-                    fontWeight: FontWeight.w700, fontSize: 16)),
-            const SizedBox(height: 10),
-            // Where to? search bar
-            InkWell(
-              onTap: () => context.push('/customer/new'),
-              child: Container(
-                padding: const EdgeInsets.all(14),
-                decoration: BoxDecoration(
-                  color: AppColors.bg,
-                  borderRadius: BorderRadius.circular(14),
-                ),
-                child: const Row(
-                  children: [
-                    Icon(Icons.search, color: AppColors.muted),
-                    SizedBox(width: 10),
-                    Text('ဘယ်ကိုပို့မလဲ?  ·  Where to?',
-                        style: TextStyle(
-                            fontSize: 16, fontWeight: FontWeight.w600)),
+          DraggableScrollableSheet(
+            initialChildSize: 0.42,
+            minChildSize: 0.42,
+            maxChildSize: 0.85,
+            builder: (context, controller) => Container(
+              decoration: const BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.vertical(top: Radius.circular(22)),
+                boxShadow: [BoxShadow(color: Colors.black26, blurRadius: 16)],
+              ),
+              child: ListView(
+                controller: controller,
+                padding: const EdgeInsets.fromLTRB(16, 10, 16, 20),
+                children: [
+                  Center(
+                    child: Container(
+                      width: 40, height: 4, margin: const EdgeInsets.only(bottom: 14),
+                      decoration: BoxDecoration(
+                        color: const Color(0xFFE2E8F0),
+                        borderRadius: BorderRadius.circular(3),
+                      ),
+                    ),
+                  ),
+                  Text('Hi ${name.split(' ').first} 👋',
+                      style: const TextStyle(
+                          fontWeight: FontWeight.w800, fontSize: 20)),
+                  const Text('Send anything across Dawei',
+                      style: TextStyle(color: AppColors.muted)),
+                  const SizedBox(height: 14),
+                  // Where to? search bar
+                  InkWell(
+                    onTap: () => context.push('/customer/new'),
+                    child: Container(
+                      padding: const EdgeInsets.all(16),
+                      decoration: BoxDecoration(
+                        color: AppColors.bg,
+                        borderRadius: BorderRadius.circular(14),
+                        border: Border.all(color: const Color(0xFFE2E8F0)),
+                      ),
+                      child: const Row(
+                        children: [
+                          Icon(Icons.search, color: AppColors.primary),
+                          SizedBox(width: 10),
+                          Text('ဘယ်ကိုပို့မလဲ?  ·  Where to?',
+                              style: TextStyle(
+                                  fontSize: 16, fontWeight: FontWeight.w600)),
+                        ],
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 14),
+                  // Always-present Home / Work / More shortcuts
+                  Row(
+                    children: [
+                      _shortcut(Icons.home_outlined, 'Home', _home),
+                      const SizedBox(width: 10),
+                      _shortcut(Icons.work_outline, 'Work', _work),
+                      const SizedBox(width: 10),
+                      _shortcutRaw(Icons.add, 'More',
+                          () => context.push('/customer/new')),
+                    ],
+                  ),
+                  if (_recents.isNotEmpty) ...[
+                    const SizedBox(height: 16),
+                    const Text('Recent',
+                        style: TextStyle(color: AppColors.muted, fontSize: 12)),
+                    for (final r in _recents)
+                      ListTile(
+                        contentPadding: EdgeInsets.zero,
+                        leading: const Icon(Icons.history, color: AppColors.muted),
+                        title: Text(r.label,
+                            maxLines: 1, overflow: TextOverflow.ellipsis),
+                        onTap: () => _quickBook(r),
+                      ),
                   ],
-                ),
+                ],
               ),
             ),
-            // Quick access to saved / recent places
-            for (final p in quick)
-              ListTile(
-                contentPadding: EdgeInsets.zero,
-                leading: Icon(_iconFor(p.label), color: AppColors.muted),
-                title: Text(p.label, maxLines: 1, overflow: TextOverflow.ellipsis),
-                onTap: () => _quickBook(p),
-              ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }
 
-  IconData _iconFor(String label) {
-    if (label == 'Home') return Icons.home_outlined;
-    if (label == 'Work') return Icons.work_outline;
-    return Icons.history;
-  }
+  Widget _shortcut(IconData icon, String name, SavedPlace? place) => _shortcutRaw(
+        icon,
+        place == null ? 'Set $name'.toLowerCase().replaceFirst('set ', 'Set ') : name,
+        () => place == null ? context.push('/customer/new') : _quickBook(place),
+      );
+
+  Widget _shortcutRaw(IconData icon, String label, VoidCallback onTap) => Expanded(
+        child: InkWell(
+          onTap: onTap,
+          borderRadius: BorderRadius.circular(12),
+          child: Container(
+            padding: const EdgeInsets.symmetric(vertical: 14),
+            decoration: BoxDecoration(
+              color: AppColors.bg,
+              borderRadius: BorderRadius.circular(12),
+            ),
+            child: Column(
+              children: [
+                Icon(icon, color: AppColors.primary),
+                const SizedBox(height: 4),
+                Text(label,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(fontSize: 12)),
+              ],
+            ),
+          ),
+        ),
+      );
 
   Widget _circle(IconData icon, VoidCallback onTap) => InkWell(
         onTap: onTap,

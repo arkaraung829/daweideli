@@ -12,8 +12,11 @@ import '../../services/places_store.dart';
 import '../../theme.dart';
 import 'map_picker_screen.dart';
 
-/// C3 (Uber-style) — "Where to?" search: pickup auto-set to current location,
-/// destination search field, Home/Work saved places, recents, and set-on-map.
+enum _Field { pickup, dest }
+
+/// C3 (Uber-style) — "Where to?" search. Both pickup and destination are
+/// editable/typeable; the focused field drives the results. "Set on map" is an
+/// option for the active field. Pickup defaults to the current location.
 class SearchLocationScreen extends StatefulWidget {
   const SearchLocationScreen({super.key});
   @override
@@ -22,11 +25,15 @@ class SearchLocationScreen extends StatefulWidget {
 
 class _SearchLocationScreenState extends State<SearchLocationScreen> {
   final _store = PlacesStore.instance;
-  final _query = TextEditingController();
+  final _pickupCtrl = TextEditingController();
+  final _destCtrl = TextEditingController();
+  final _destFocus = FocusNode();
   Timer? _debounce;
 
+  _Field _active = _Field.dest;
   GeoPoint? _pickup;
-  String _pickupLabel = 'Locating…';
+  GeoPoint? _dropoff;
+
   List<SavedPlace> _results = [];
   SavedPlace? _home, _work;
   List<SavedPlace> _recents = [];
@@ -36,23 +43,31 @@ class _SearchLocationScreenState extends State<SearchLocationScreen> {
     super.initState();
     _loadPickup();
     _loadSaved();
+    WidgetsBinding.instance.addPostFrameCallback((_) => _destFocus.requestFocus());
+  }
+
+  @override
+  void dispose() {
+    _pickupCtrl.dispose();
+    _destCtrl.dispose();
+    _destFocus.dispose();
+    _debounce?.cancel();
+    super.dispose();
   }
 
   Future<void> _loadPickup() async {
     final pos = await LocationService.instance.current();
     if (pos == null) {
-      setState(() {
-        _pickup = const GeoPoint(daweiCenterLat, daweiCenterLng, label: 'Dawei');
-        _pickupLabel = 'Dawei (location off)';
-      });
+      _pickup = const GeoPoint(daweiCenterLat, daweiCenterLng, label: 'Dawei');
+      _pickupCtrl.text = 'Dawei (location off)';
+      setState(() {});
       return;
     }
     final label = await GeocodeService.instance.label(pos.latitude, pos.longitude);
     if (!mounted) return;
-    setState(() {
-      _pickup = GeoPoint(pos.latitude, pos.longitude, label: 'Current location');
-      _pickupLabel = label;
-    });
+    _pickup = GeoPoint(pos.latitude, pos.longitude, label: label);
+    _pickupCtrl.text = label;
+    setState(() {});
   }
 
   Future<void> _loadSaved() async {
@@ -62,6 +77,9 @@ class _SearchLocationScreenState extends State<SearchLocationScreen> {
     if (!mounted) return;
     setState(() { _home = h; _work = w; _recents = r; });
   }
+
+  TextEditingController get _activeCtrl =>
+      _active == _Field.pickup ? _pickupCtrl : _destCtrl;
 
   void _onQuery(String q) {
     final ql = q.trim().toLowerCase();
@@ -78,40 +96,43 @@ class _SearchLocationScreenState extends State<SearchLocationScreen> {
     _debounce = Timer(const Duration(milliseconds: 500), () async {
       final g = await GeocodeService.instance.search(q);
       if (g != null && mounted) {
-        setState(() => _results = [
-              ...local.where((p) => p.label != g.label),
-              g,
-            ]);
+        setState(() =>
+            _results = [...local.where((p) => p.label != g.label), g]);
       }
     });
   }
 
-  Future<void> _choose(SavedPlace dest) async {
+  /// Apply a chosen place to the active field. If it completes a pickup+dropoff
+  /// pair (picking the destination), proceed to pricing.
+  Future<void> _apply(SavedPlace place) async {
+    if (_active == _Field.pickup) {
+      _pickup = place.toPoint();
+      _pickupCtrl.text = place.label;
+      setState(() { _results = []; _active = _Field.dest; });
+      _destFocus.requestFocus();
+      return;
+    }
+    _dropoff = place.toPoint();
+    _destCtrl.text = place.label;
+    await _store.addRecent(place);
+    _proceed();
+  }
+
+  void _proceed() {
+    if (_pickup == null || _dropoff == null) return;
     final booking = context.read<BookingController>();
-    booking.setPickup(_pickup ??
-        const GeoPoint(daweiCenterLat, daweiCenterLng, label: 'Dawei'));
-    booking.setDropoff(dest.toPoint());
-    await _store.addRecent(dest);
-    if (mounted) context.push('/customer/price');
+    booking.setPickup(_pickup!);
+    booking.setDropoff(_dropoff!);
+    context.push('/customer/price');
   }
 
   Future<void> _pickOnMap() async {
     final res = await Navigator.of(context).push<SavedPlace>(
-      MaterialPageRoute(builder: (_) => const MapPickerScreen(title: 'Set drop-off')),
+      MaterialPageRoute(
+          builder: (_) => MapPickerScreen(
+              title: _active == _Field.pickup ? 'Set pickup' : 'Set drop-off')),
     );
-    if (res != null) _choose(res);
-  }
-
-  Future<void> _changePickup() async {
-    final res = await Navigator.of(context).push<SavedPlace>(
-      MaterialPageRoute(builder: (_) => const MapPickerScreen(title: 'Set pickup')),
-    );
-    if (res != null && mounted) {
-      setState(() {
-        _pickup = GeoPoint(res.lat, res.lng, label: res.label);
-        _pickupLabel = res.label;
-      });
-    }
+    if (res != null) _apply(res);
   }
 
   Future<void> _saveSlot(bool isHome) async {
@@ -128,59 +149,52 @@ class _SearchLocationScreenState extends State<SearchLocationScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final typing = _query.text.trim().isNotEmpty;
+    final typing = _activeCtrl.text.trim().isNotEmpty;
     return Scaffold(
       appBar: AppBar(title: const Text('Where to deliver?')),
       body: Column(
         children: [
-          // Pickup + destination rows (Uber-style stacked inputs)
           Container(
             color: Colors.white,
             padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
             child: Column(
               children: [
-                _rowField(
+                _field(
                   dotColor: AppColors.success,
-                  child: InkWell(
-                    onTap: _changePickup,
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(vertical: 12),
-                      child: Align(
-                        alignment: Alignment.centerLeft,
-                        child: Text(_pickupLabel,
-                            maxLines: 1, overflow: TextOverflow.ellipsis),
-                      ),
-                    ),
-                  ),
+                  controller: _pickupCtrl,
+                  hint: 'Pickup location',
+                  onTap: () => setState(() => _active = _Field.pickup),
+                  onChanged: (v) { _active = _Field.pickup; _onQuery(v); },
                 ),
                 const Divider(height: 1),
-                _rowField(
+                _field(
                   dotColor: AppColors.danger,
                   square: true,
-                  child: TextField(
-                    controller: _query,
-                    autofocus: true,
-                    onChanged: _onQuery,
-                    decoration: const InputDecoration(
-                      hintText: 'Search destination',
-                      border: InputBorder.none,
-                    ),
-                  ),
+                  controller: _destCtrl,
+                  focusNode: _destFocus,
+                  hint: 'Where to deliver?',
+                  onTap: () => setState(() => _active = _Field.dest),
+                  onChanged: (v) { _active = _Field.dest; _onQuery(v); },
                 ),
               ],
             ),
           ),
           const SizedBox(height: 6),
-          Expanded(
-            child: typing ? _searchResults() : _suggestions(),
-          ),
+          Expanded(child: typing ? _searchResults() : _suggestions()),
         ],
       ),
     );
   }
 
-  Widget _rowField(
-      {required Color dotColor, required Widget child, bool square = false}) {
+  Widget _field({
+    required Color dotColor,
+    required TextEditingController controller,
+    required String hint,
+    required VoidCallback onTap,
+    required ValueChanged<String> onChanged,
+    FocusNode? focusNode,
+    bool square = false,
+  }) {
     return Row(
       children: [
         Container(
@@ -193,7 +207,20 @@ class _SearchLocationScreenState extends State<SearchLocationScreen> {
           ),
         ),
         const SizedBox(width: 14),
-        Expanded(child: child),
+        Expanded(
+          child: TextField(
+            controller: controller,
+            focusNode: focusNode,
+            onTap: onTap,
+            onChanged: onChanged,
+            decoration: InputDecoration(
+              hintText: hint,
+              border: InputBorder.none,
+              isDense: true,
+              contentPadding: const EdgeInsets.symmetric(vertical: 12),
+            ),
+          ),
+        ),
       ],
     );
   }
@@ -204,11 +231,13 @@ class _SearchLocationScreenState extends State<SearchLocationScreen> {
             ListTile(
               leading: const Icon(Icons.location_on_outlined),
               title: Text(r.label),
-              onTap: () => _choose(r),
+              onTap: () => _apply(r),
             ),
           ListTile(
             leading: const Icon(Icons.map_outlined, color: AppColors.primary),
-            title: const Text('Set location on map'),
+            title: Text(_active == _Field.pickup
+                ? 'Set pickup on map'
+                : 'Set drop-off on map'),
             onTap: _pickOnMap,
           ),
         ],
@@ -218,7 +247,9 @@ class _SearchLocationScreenState extends State<SearchLocationScreen> {
         children: [
           ListTile(
             leading: const Icon(Icons.map_outlined, color: AppColors.primary),
-            title: const Text('Set location on map'),
+            title: Text(_active == _Field.pickup
+                ? 'Set pickup on map'
+                : 'Set drop-off on map'),
             onTap: _pickOnMap,
           ),
           const Divider(height: 1),
@@ -237,7 +268,7 @@ class _SearchLocationScreenState extends State<SearchLocationScreen> {
               ListTile(
                 leading: const Icon(Icons.history),
                 title: Text(r.label),
-                onTap: () => _choose(r),
+                onTap: () => _apply(r),
               ),
           ],
         ],
@@ -250,6 +281,6 @@ class _SearchLocationScreenState extends State<SearchLocationScreen> {
         title: Text(name),
         subtitle: place == null ? const Text('Tap to add') : null,
         trailing: place == null ? const Icon(Icons.add) : null,
-        onTap: place == null ? onAdd : () => _choose(place),
+        onTap: place == null ? onAdd : () => _apply(place),
       );
 }
